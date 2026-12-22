@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>孔子杏坛问道 · Q版52牌</title>
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#e7ddcc;color:#241f18;font-family:"Songti SC","STSong","Noto Serif CJK SC",serif;-webkit-font-smoothing:antialiased}
+button{font:inherit;cursor:pointer}
+button:focus-visible{outline:2px solid #a13b2c;outline-offset:3px}
+.app{width:min(100%,480px);min-height:100vh;margin:0 auto;position:relative;overflow-x:hidden;background:#f4ecde;padding-bottom:92px}
+.app::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(620px 470px at 90% 2%,rgba(255,252,244,.95),rgba(255,252,244,0) 68%),radial-gradient(560px 500px at 2% 25%,rgba(255,248,234,.7),rgba(255,248,234,0) 70%)}
+@media (min-width:620px){body{background:#e4dac8;padding:22px 0}.app{min-height:calc(100vh - 44px);border-radius:26px;box-shadow:0 30px 80px rgba(55,40,20,.18);overflow:hidden}}
+.top{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:26px 24px 0}
+.brand{display:flex;align-items:center;gap:11px;min-width:0}
+.brand__seal{width:35px;height:35px;flex:0 0 auto;display:grid;place-items:center;border:1.5px solid #a13b2c;border-radius:3px;color:#a13b2c;font-size:20px;line-height:1;transform:rotate(-4deg)}
+.brand__copy{min-width:0}
+.brand__name{display:block;font-size:20px;line-height:1.15;letter-spacing:1.5px;color:#2c241b;white-space:nowrap}
+.brand__sub{display:block;margin-top:3px;font-size:10.5px;line-height:1.2;letter-spacing:1.5px;color:#8b7b65}
+.top__date{font-size:12px;letter-spacing:1px;color:#83735d;text-align:right;white-space:nowrap}
+main{position:relative;z-index:1;padding:0 24px}
+.eyebrow{display:flex;align-items:center;gap:10px;margin-top:37px;font-family:"Cormorant Garamond","Times New Roman",serif;font-size:11px;letter-spacing:4px;color:#7e705d}
+.eyebrow::before{content:"";width:20px;height:1px;background:#a13b2c;opacity:.7}
+.greet{margin-top:22px;font-size:24px;line-height:1.35;letter-spacing:2px;color:#4b3c2a}
+.hero-title{margin:6px 0 0;font-size:32px;line-height:1.35;letter-spacing:1px;font-weight:400;color:#261e16}
+.hero-title em{font-style:normal;color:#a13b2c}
+.hero-sub{margin:14px 0 0;font-size:13px;line-height:1.8;color:#81725e}
+.preview-note{display:inline-block;margin-top:20px;padding:4px 8px;border:1px solid rgba(35,31,25,.16);border-radius:2px;font-size:10.5px;letter-spacing:1px;color:#96846b}
+.back-wrap{display:flex;justify-content:center;margin-top:30px}
+.backcard{position:relative;width:min(300px,78vw);aspect-ratio:578/754;overflow:hidden;padding:30px 22px;border-radius:16px;background:#2d251b;color:#f2e6d2;box-shadow:0 25px 55px rgba(52,37,18,.28),0 6px 14px rgba(52,37,18,.14)}
+.backcard__ring{position:absolute;right:-105px;top:66px;width:320px;height:320px;border:1px solid rgba(244,232,210,.22);border-radius:50%;box-shadow:0 0 0 30px rgba(244,232,210,.035)}
+.backcard__brand{position:absolute;left:24px;top:27px;font-size:12px;letter-spacing:3px;color:rgba(243,231,209,.7)}
+.backcard__big{position:absolute;left:50%;top:47%;transform:translate(-50%,-50%);font-size:76px;line-height:1;letter-spacing:4px;color:rgba(249,239,221,.94);white-space:nowrap}
+.backcard__pool{position:absolute;left:0;right:0;top:65%;text-align:center;font-size:14px;letter-spacing:3px;color:rgba(245,230,207,.76)}
+.backcard__rule{position:absolute;left:50%;bottom:78px;width:40px;height:1px;transform:translateX(-50%);background:rgba(245,230,207,.4)}
+.backcard__hint{position:absolute;left:0;right:0;bottom:49px;text-align:center;font-size:11px;letter-spacing:1.5px;color:rgba(245,230,207,.62)}
+.draw-btn{display:block;width:100%;min-height:52px;border:0;border-radius:5px;background:#a13b2c;color:#fff7e9;font-size:16px;letter-spacing:2px;line-height:52px}
+#drawBtn{position:fixed;left:50%;bottom:calc(58px + env(safe-area-inset-bottom) + 12px);transform:translateX(-50%);width:min(calc(100vw - 48px),432px);z-index:75;margin:0;box-shadow:0 10px 26px rgba(60,35,20,.22)}
+.hint{display:block;margin:13px 0 0;text-align:center;font-size:11px;line-height:1.6;color:#9b8a73}
+.drawn-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-top:27px;margin-bottom:13px}
+.drawn-head span:first-child{font-size:12px;letter-spacing:2px;color:#a13b2c}
+.drawn-head span:last-child{font-size:11px;color:#84735e;text-align:right}
+.qcard{position:relative;margin:0;border-radius:16px;overflow:hidden;box-shadow:0 22px 52px rgba(70,50,25,.18),0 5px 13px rgba(70,50,25,.08);animation:card-in .55s cubic-bezier(.22,1,.36,1) both;background:#e6d2b6}
+.qcard img{display:block;width:100%;height:auto}
+@keyframes card-in{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+.qcard__blank{position:absolute;left:12px;bottom:12px;padding:4px 9px;border-radius:3px;background:rgba(36,30,22,.82);color:#f7ecd9;font-size:10.5px;letter-spacing:1px}
+.qmeta{margin-top:18px;padding-top:16px;border-top:1px solid rgba(35,31,25,.09)}
+.qmeta__row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;font-size:12px;letter-spacing:1px;color:#6e5d47}
+.qmeta__arrow{font-family:"Times New Roman",serif;font-size:19px;line-height:1;color:#a13b2c}
+.qmeta__stars{display:flex;gap:5px;margin-left:auto}
+.qstar{width:9px;height:9px;border:1px solid rgba(55,44,30,.38);border-radius:50%}
+.qstar.is-on{background:#a13b2c;border-color:#a13b2c}
+.qmeta__verify{font-size:11px;color:#8d7a62}
+.qmeta__label{display:block;margin-top:20px;font-size:10px;letter-spacing:3px;color:#8c7860}
+.qmeta__aff{margin:7px 0 0;font-size:18px;line-height:1.8;color:#4c3d2a}
+.qmeta__note{margin:10px 0 0;font-size:11.5px;line-height:1.7;color:#9a8267}
+.actions{display:flex;gap:8px;margin-top:17px}
+.action-btn{flex:1;min-height:42px;border:1px solid rgba(35,31,25,.3);border-radius:4px;background:rgba(255,250,241,.4);color:#372f25;font-size:12px;letter-spacing:.5px}
+.action-btn--ghost{border-color:rgba(35,31,25,.16);color:#89775f;font-size:11px}
+.countdown{display:flex;align-items:baseline;justify-content:center;gap:8px;margin-top:18px;font-size:12px;letter-spacing:1px;color:#8d7a62}
+.countdown b{font-family:"Times New Roman",serif;font-size:19px;font-weight:400;letter-spacing:1.5px;color:#3f3324;line-height:1}
+.foot{margin-top:38px;padding:16px 0 30px;border-top:1px solid rgba(35,31,25,.07);text-align:center;font-size:10.5px;line-height:1.7;color:#a08f77}
+.head-title{margin:37px 0 0;font-size:33px;line-height:1.25;font-weight:400;color:#261e16}
+.head-sub{margin:12px 0 0;font-size:13px;line-height:1.8;color:#81725e}
+.gallery-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-top:30px;padding-top:14px;border-top:1px solid rgba(35,31,25,.09);font-size:12px;letter-spacing:1px;color:#85745e}
+.filters{display:flex;gap:6px;overflow-x:auto;margin-top:14px;padding-bottom:3px;-ms-overflow-style:none;scrollbar-width:none}
+.filters::-webkit-scrollbar{display:none}
+.filter{flex:0 0 auto;min-height:32px;padding:0 12px;border:1px solid rgba(35,31,25,.16);border-radius:3px;background:rgba(255,250,241,.35);color:#73614c;font-size:11.5px;letter-spacing:1px}
+.filter.is-active{background:#2c241b;border-color:#2c241b;color:#f9f0df}
+.gallery-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px 13px;margin-top:16px}
+.thumb{position:relative;display:flex;flex-direction:column;align-items:stretch;padding:0;border:0;background:none;text-align:left}
+.thumb img{display:block;width:100%;height:auto;border-radius:10px;box-shadow:0 8px 20px rgba(65,45,25,.14),0 2px 6px rgba(65,45,25,.08)}
+.thumb__label{display:block;margin-top:7px;font-size:12px;letter-spacing:1px;color:#4a3b2b}
+.thumb__blank{position:absolute;right:6px;top:6px;padding:2px 6px;border-radius:2px;background:rgba(35,30,22,.8);color:#f8edda;font-size:9.5px;letter-spacing:.5px}
+.thumb:hover img{transform:translateY(-2px);transition:transform .2s}
+.empty-state{margin-top:40px;padding:45px 20px;border-top:1px solid rgba(35,31,25,.08);border-bottom:1px solid rgba(35,31,25,.08);text-align:center}
+.empty-state strong{display:block;font-size:24px;font-weight:400;color:#2c241b}
+.empty-state p{margin:10px 0 0;font-size:13px;line-height:1.8;color:#81725e}
+.history-list{margin-top:14px}
+.hist{display:flex;align-items:center;gap:13px;width:100%;padding:12px 0;border:0;border-bottom:1px solid rgba(35,31,25,.07);background:none;text-align:left}
+.hist img{width:66px;height:92px;flex:0 0 auto;object-fit:cover;border-radius:6px;box-shadow:0 5px 12px rgba(65,45,25,.12)}
+.hist__copy{min-width:0;flex:1}
+.hist__date{display:block;font-size:11px;letter-spacing:1px;color:#8a7860}
+.hist__name{display:block;margin-top:6px;font-size:18px;line-height:1.3;color:#2c241b}
+.hist__meta{display:block;margin-top:7px;font-size:11px;line-height:1.4;color:#8c7960}
+.hist__arrow{font-size:18px;color:#ad987b}
+.guide-block{margin-top:30px;padding-top:17px;border-top:1px solid rgba(35,31,25,.09)}
+.guide-label{display:block;font-size:12px;letter-spacing:3px;color:#a13b2c}
+.guide-copy{margin:12px 0 0;font-size:13px;line-height:1.85;color:#5f4e3a}
+.directions{margin-top:8px}
+.direction{display:flex;align-items:flex-start;gap:11px;padding:11px 0;border-bottom:1px solid rgba(35,31,25,.06)}
+.direction:last-child{border-bottom:0}
+.direction__arrow{width:22px;flex:0 0 auto;text-align:center;font-family:"Times New Roman",serif;font-size:21px;line-height:1.3;color:#a13b2c}
+.direction__label{display:block;font-size:15px;line-height:1.4;color:#33291e}
+.direction__desc{display:block;margin-top:3px;font-size:12px;line-height:1.65;color:#7f6d57}
+.level{display:flex;flex-wrap:wrap;align-items:center;gap:7px 12px;padding:11px 0;border-bottom:1px solid rgba(35,31,25,.06)}
+.level:last-child{border-bottom:0}
+.level__stars{display:flex;gap:4px;width:40px;flex:0 0 auto}
+.level__star{width:8px;height:8px;border:1px solid rgba(55,44,30,.35);border-radius:50%}
+.level__star.is-on{background:#a13b2c;border-color:#a13b2c}
+.level__name{font-size:14px;color:#352b20}
+.level__desc{flex:1 0 100%;font-size:11.5px;line-height:1.6;color:#86735c;padding-left:52px}
+.rule-box{margin-top:10px;padding:12px 14px;border:1px solid rgba(35,31,25,.08);border-radius:5px;background:rgba(255,250,241,.45)}
+.rule-box p{margin:5px 0;font-size:12px;line-height:1.75;color:#5c4b37}
+.fill-note{font-size:10.5px;color:#9a8267}
+.demo-btn{display:inline-block;margin-top:10px;padding:7px 12px;border:1px solid rgba(161,59,44,.4);border-radius:4px;background:none;color:#a13b2c;font-size:11.5px;letter-spacing:1px}
+.tabbar{position:fixed;left:50%;bottom:0;transform:translateX(-50%);z-index:80;width:min(100vw,480px);display:flex;align-items:stretch;padding-bottom:env(safe-area-inset-bottom);border-top:1px solid rgba(35,31,25,.085);background:rgba(247,241,229,.97);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.tabbar button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:58px;border:0;background:none;color:#8a7e6b;font-size:10.5px;letter-spacing:.5px}
+.tabbar button.is-active{color:#a13b2c}
+.tabicon{font-family:"Kaiti SC","STKaiti","KaiTi",serif;font-size:18px;line-height:1;color:inherit}
+.toast{position:fixed;left:50%;bottom:88px;z-index:100;padding:10px 16px;border-radius:4px;background:rgba(35,30,22,.88);color:#f7f0e2;font-size:12px;letter-spacing:1px;opacity:0;transform:translate(-50%,8px);pointer-events:none;transition:opacity .25s,transform .25s;white-space:nowrap}
+.toast.is-visible{opacity:1;transform:translate(-50%,0)}
+.lightbox{position:fixed;inset:0;z-index:120;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(27,22,15,.72);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.lightbox__panel{position:relative;width:min(100%,400px);max-height:calc(100vh - 48px);overflow:auto;padding:18px;border-radius:14px;background:#f5ede0;box-shadow:0 30px 80px rgba(0,0,0,.35)}
+.lightbox__close{position:absolute;right:10px;top:10px;z-index:2;width:34px;height:34px;border:1px solid rgba(35,31,25,.2);border-radius:50%;background:rgba(250,244,232,.82);color:#4b3d2c;font-size:22px;line-height:1}
+.lightbox__img{display:block;width:100%;height:auto;border-radius:10px;box-shadow:0 12px 30px rgba(55,38,20,.16)}
+.lightbox__copy{padding:14px 2px 4px}
+.lightbox__name{display:block;font-size:20px;color:#2c241b;letter-spacing:1px}
+.lightbox__meta{display:block;margin-top:7px;font-size:12px;color:#806d55}
+.lightbox__aff{display:block;margin-top:11px;font-size:14px;line-height:1.75;color:#4c3d2a}
+.lightbox__note{margin:9px 0 0;font-size:11px;line-height:1.6;color:#9a8267}
+@media (max-width:370px){.hero-title{font-size:28px}.gallery-grid{gap:12px 10px}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="brand">
+      <div class="brand__seal">問</div>
+      <div class="brand__copy">
+        <span class="brand__name">孔子杏坛问道</span>
+        <span class="brand__sub">Q版52牌 · 每日一签</span>
+      </div>
+    </div>
+    <span class="top__date" id="topDate"></span>
+  </header>
+  <main>
+    <section class="panel" id="panel-today">
+      <div id="hero">
+        <div class="eyebrow">DAILY QUESTION · 每日一签</div>
+        <div class="greet" id="greet">早安</div>
+        <h1 class="hero-title">今天，抽一张<em>杏坛问牌。</em></h1>
+        <p class="hero-sub">52 张 Q版人物牌，四花色、每花色十三张。每天一张，读一句，带走一句给自己的话。</p>
+        <span class="preview-note">H5 预览版 · 记录只保存在这台设备</span>
+      </div>
+
+      <div id="noDraw">
+        <div class="back-wrap">
+          <div class="backcard">
+            <div class="backcard__ring"></div>
+            <span class="backcard__brand">孔子杏坛</span>
+            <span class="backcard__big">问牌</span>
+            <span class="backcard__pool">Q 版 五 十 二 牌</span>
+            <div class="backcard__rule"></div>
+            <span class="backcard__hint">一日一问 · 一念一答</span>
+          </div>
+        </div>
+        <button class="draw-btn" id="drawBtn" type="button">抽今日一签</button>
+        <p class="hint">抽签后今日不可更改；明日 00:00 重置。</p>
+      </div>
+
+      <div id="hasDraw" hidden>
+        <div class="drawn-head"><span>今日已抽</span><span id="drawMeta"></span></div>
+        <figure class="qcard" id="qcard">
+          <img id="qimg" alt="">
+          <figcaption class="qcard__blank" id="qblank" hidden>原图留白 · 待补句</figcaption>
+        </figure>
+        <div class="qmeta">
+          <div class="qmeta__row">
+            <span class="qmeta__arrow" id="qArrow"></span>
+            <span id="qDirection"></span>
+            <span class="qmeta__stars" id="qStars"></span>
+            <span class="qmeta__verify" id="qIntensity"></span>
+          </div>
+          <span class="qmeta__label">信念赋能</span>
+          <p class="qmeta__aff" id="qAff"></p>
+          <p class="qmeta__note" id="qNote"></p>
+          <div class="actions">
+            <button class="action-btn" id="saveBtn" type="button">保存牌面</button>
+            <button class="action-btn" id="copyBtn" type="button">复制分享文案</button>
+          </div>
+        </div>
+        <div class="countdown">下一签 <b id="countdownTime">--</b> 后可再抽</div>
+        <p class="hint">今日已锁定，明日 00:00 后可再抽。</p>
+      </div>
+
+      <div class="foot">《论语》原文为公版；Q版人物牌由你提供。方向、劝善阶与信念赋能为本版编辑标注。H5 记录仅存本地。</div>
+    </section>
+
+    <section class="panel" id="panel-deck" hidden>
+      <div class="eyebrow" style="margin-top:0">THE DECK · 牌阵</div>
+      <h1 class="head-title">Q版五十二牌</h1>
+      <p class="head-sub">四花色，各十三张。点一张牌，放大看人物、问句与今日的信念赋能。</p>
+      <div class="filters" id="filters"></div>
+      <div class="gallery-grid" id="galleryGrid"></div>
+    </section>
+
+    <section class="panel" id="panel-history" hidden>
+      <div class="eyebrow" style="margin-top:0">ARCHIVE · 签册</div>
+      <h1 class="head-title">抽到过的问牌</h1>
+      <p class="head-sub">每一张，都是那天的回声。</p>
+      <div id="historyList"></div>
+    </section>
+
+    <section class="panel" id="panel-guide" hidden>
+      <div class="eyebrow" style="margin-top:0">METHOD · 五向三阶</div>
+      <h1 class="head-title">这一版怎么读</h1>
+      <p class="head-sub">Q版五十二牌是新的牌面版本；抽牌引擎仍是同一套“每日一签 + 五向三阶”。</p>
+      <div id="guideBody"></div>
+    </section>
+  </main>
+  <nav class="tabbar" aria-label="主导航">
+    <button type="button" data-tab="today" class="is-active"><span class="tabicon">日</span>今日</button>
+    <button type="button" data-tab="deck"><span class="tabicon">阵</span>牌阵</button>
+    <button type="button" data-tab="history"><span class="tabicon">册</span>签册</button>
+    <button type="button" data-tab="guide"><span class="tabicon">方</span>方法</button>
+  </nav>
+</div>
+<div class="lightbox" id="lightbox" hidden>
+  <div class="lightbox__panel" id="lightboxPanel">
+    <button class="lightbox__close" id="lightboxClose" type="button" aria-label="关闭">×</button>
+    <img class="lightbox__img" id="lightboxImg" alt="">
+    <div class="lightbox__copy">
+      <span class="lightbox__name" id="lightboxName"></span>
+      <span class="lightbox__meta" id="lightboxMeta"></span>
+      <span class="lightbox__aff" id="lightboxAff"></span>
+      <p class="lightbox__note" id="lightboxNote"></p>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+const Q52 = [{"id":"q-s-A","suit":"s","suitSymbol":"♠","suitName":"黑桃","rank":"A","name":"颜回","direction":"in","intensity":2,"affirmation":"我可以不夸耀自己的好，也不把辛苦甩给别人。","blank":false,"file":"assets/q52/q-s-A.webp","image":"assets/q52/q-s-A.webp"},{"id":"q-s-2","suit":"s","suitSymbol":"♠","suitName":"黑桃","rank":"2","name":"闵损","direction":"down","intensity":1,"affirmation":"我愿意先看见旧秩序里的智慧，再决定要不要改。","blank":false,"file":"assets/q52/q-s-2.webp","image":"assets/q52/q-s-2.webp"},{"id":"q-s-3","suit":"s","suitSymbol":"♠","suitName":"黑桃","rank":"3","name":"冉雍","direction":"act","intensity":2,"affirmation":"我以敬心做事，以简心待人。","blank":false,"file":"assets/q52/q-s-3.webp","image":"assets/q52/q-s-3.webp"},{"id":"q-s-4","suit":"s","suitSymbol":"♠","suitName":"黑桃","rank":"4","name":"有若","direction":"out","intensity":2,"affirmation":"我愿从对家人的那一点孝悌，开始练习对世界的敬重。","blank":false,"file":"assets/q52/q-s-4.webp","image":"assets/q52/q-s-4.webp"},{"id":"q-s-5","suit":"s","suitSymbol":"♠","suitName":"黑桃","rank":"5","name":"南宫适","direction":"act","intensity":2,"affirmation":"我相信踏实耕种的人，比空谈更接近天下。","blank":false,"file":"assets/q52/q-s-5.webp","image":"assets/q52/q-s-5.webp"},{"id":"q-s-6","suit":"s","suitSymbol":"♠","suitName":"黑桃","rank":"6","name":"冉耕","direction":"down","intensity":1,"affirmation":"我可以在无常里握住别人的手，也能接住自己的命。","blank":false,"file":"assets/q52/q-s-6.webp","image":"assets/q52/q-s-6.webp"},{"id":"q-s-7","suit":"s","suitSymbol":"♠","suitName":"黑桃","rank":"7","name":"原宪","direction":"in","intensity":2,"affirmation":"我能克制争胜、夸耀、怨怼与贪求；但我仍要问：这是仁吗？","blank":false,"file":"assets/q52/q-s-7.webp","image":"assets/q52/q-s-7.webp"},{"id":"q-s-8","suit":"s","suitSymbol":"♠","suitName":"黑桃","rank":"8","name":"颜路","direction":"down","intensity":1,"affirmation":"我可以在失去里承认自己的贫与痛，也接受朋友的边界。","blank":false,"file":"assets/q52/q-s-8.webp","filled":true,"fill":"才不才，亦各言其子也。","fillSource":"《论语·先进第十一》","fillNote":"","image":"assets/q52/q-s-8.webp"},{"id":"q-s-9","suit":"s","suitSymbol":"♠","suitName":"黑桃","rank":"9","name":"棘子成","direction":"in","intensity":1,"affirmation":"我不否认质地，也不轻视文采；我愿里外相称。","blank":false,"file":"assets/q52/q-s-9.webp","image":"assets/q52/q-s-9.webp"},{"id":"q-s-10","suit":"s","suitSymbol":"♠","suitName":"黑桃","rank":"10","name":"漆雕开","direction":"in","intensity":1,"affirmation":"我不急着证明自己；我只需诚实地看见“还没准备好”。","blank":false,"file":"assets/q52/q-s-10.webp","image":"assets/q52/q-s-10.webp"},{"id":"q-s-J","suit":"s","suitSymbol":"♠","suitName":"黑桃","rank":"J","name":"子产","direction":"act","intensity":2,"affirmation":"我愿把恭敬、宽惠与义，放进今天要做的每一件公事。","blank":false,"file":"assets/q52/q-s-J.webp","image":"assets/q52/q-s-J.webp"},{"id":"q-s-Q","suit":"s","suitSymbol":"♠","suitName":"黑桃","rank":"Q","name":"周公","direction":"act","intensity":2,"affirmation":"我不要求别人完美，我先看见完整的他。","blank":false,"file":"assets/q52/q-s-Q.webp","image":"assets/q52/q-s-Q.webp"},{"id":"q-s-K","suit":"s","suitSymbol":"♠","suitName":"黑桃","rank":"K","name":"舜","direction":"up","intensity":2,"affirmation":"我愿先把自己站正，而不是忙着控制别人。","blank":false,"file":"assets/q52/q-s-K.webp","image":"assets/q52/q-s-K.webp"},{"id":"q-h-A","suit":"h","suitSymbol":"♥","suitName":"红桃","rank":"A","name":"子贡","direction":"in","intensity":2,"affirmation":"我不怕被看见过失；我愿意让改正成为我的光。","blank":false,"file":"assets/q52/q-h-A.webp","image":"assets/q52/q-h-A.webp"},{"id":"q-h-2","suit":"h","suitSymbol":"♥","suitName":"红桃","rank":"2","name":"曾参","direction":"up","intensity":3,"affirmation":"我愿把肩膀借给更远的路；今天只向前一步，也不后退。","blank":false,"file":"assets/q52/q-h-2.webp","image":"assets/q52/q-h-2.webp"},{"id":"q-h-3","suit":"h","suitSymbol":"♥","suitName":"红桃","rank":"3","name":"宰我","direction":"out","intensity":1,"affirmation":"我愿在习以为常的礼里，重新发现它的重量。","blank":false,"file":"assets/q52/q-h-3.webp","image":"assets/q52/q-h-3.webp"},{"id":"q-h-4","suit":"h","suitSymbol":"♥","suitName":"红桃","rank":"4","name":"公西华","direction":"act","intensity":1,"affirmation":"我愿在小小的位置上，把每一场仪式做完整。","blank":false,"file":"assets/q52/q-h-4.webp","image":"assets/q52/q-h-4.webp"},{"id":"q-h-5","suit":"h","suitSymbol":"♥","suitName":"红桃","rank":"5","name":"仪封人","direction":"up","intensity":2,"affirmation":"我相信这个时代仍听得见木铎；我愿做那声回响。","blank":false,"file":"assets/q52/q-h-5.webp","image":"assets/q52/q-h-5.webp"},{"id":"q-h-6","suit":"h","suitSymbol":"♥","suitName":"红桃","rank":"6","name":"司马牛","direction":"down","intensity":1,"affirmation":"我不把孤单当成判决；我正被更大的关系托住。","blank":false,"file":"assets/q52/q-h-6.webp","image":"assets/q52/q-h-6.webp"},{"id":"q-h-7","suit":"h","suitSymbol":"♥","suitName":"红桃","rank":"7","name":"叶公","direction":"out","intensity":1,"affirmation":"我愿在亲情与公义之间，认真寻找那条不伤人的直。","blank":false,"file":"assets/q52/q-h-7.webp","image":"assets/q52/q-h-7.webp"},{"id":"q-h-8","suit":"h","suitSymbol":"♥","suitName":"红桃","rank":"8","name":"陈亢","direction":"up","intensity":1,"affirmation":"我愿从别人问的一件小事里，听见更深的礼。","blank":false,"file":"assets/q52/q-h-8.webp","image":"assets/q52/q-h-8.webp"},{"id":"q-h-9","suit":"h","suitSymbol":"♥","suitName":"红桃","rank":"9","name":"鲁定公","direction":"act","intensity":2,"affirmation":"我愿在上位与下位之间，都守住礼与忠。","blank":false,"file":"assets/q52/q-h-9.webp","image":"assets/q52/q-h-9.webp"},{"id":"q-h-10","suit":"h","suitSymbol":"♥","suitName":"红桃","rank":"10","name":"晨门","direction":"down","intensity":1,"affirmation":"我知道有些事未必成功，但我仍可以认真去做。","blank":false,"file":"assets/q52/q-h-10.webp","image":"assets/q52/q-h-10.webp"},{"id":"q-h-J","suit":"h","suitSymbol":"♥","suitName":"红桃","rank":"J","name":"孺悲","direction":"out","intensity":1,"affirmation":"我可以在被拒绝时保持分寸，也听见弦外之音。","blank":false,"file":"assets/q52/q-h-J.webp","filled":true,"fill":"予欲无言。","fillSource":"《论语·阳货第十七》","fillNote":"《论语》中孺悲无直接台词；取同章紧邻的“予欲无言”。","image":"assets/q52/q-h-J.webp"},{"id":"q-h-Q","suit":"h","suitSymbol":"♥","suitName":"红桃","rank":"Q","name":"孟庄子","direction":"out","intensity":2,"affirmation":"我愿意在继承里保留敬意，也在改变里保留清醒。","blank":false,"file":"assets/q52/q-h-Q.webp","image":"assets/q52/q-h-Q.webp"},{"id":"q-h-K","suit":"h","suitSymbol":"♥","suitName":"红桃","rank":"K","name":"尧","direction":"up","intensity":2,"affirmation":"我知道责任正落在我肩上；我愿对得起它。","blank":false,"file":"assets/q52/q-h-K.webp","image":"assets/q52/q-h-K.webp"},{"id":"q-d-A","suit":"d","suitSymbol":"♦","suitName":"方块","rank":"A","name":"子路","direction":"out","intensity":2,"affirmation":"我愿把车马与轻裘，变成朋友之间的共享。","blank":false,"file":"assets/q52/q-d-A.webp","image":"assets/q52/q-d-A.webp"},{"id":"q-d-2","suit":"d","suitSymbol":"♦","suitName":"方块","rank":"2","name":"冉有","direction":"act","intensity":1,"affirmation":"我愿先把眼前的事做扎实，把更大的礼乐留给更远的自己。","blank":false,"file":"assets/q52/q-d-2.webp","image":"assets/q52/q-d-2.webp"},{"id":"q-d-3","suit":"d","suitSymbol":"♦","suitName":"方块","rank":"3","name":"樊迟","direction":"out","intensity":2,"affirmation":"我愿把恭、敬、忠带回日常，带到任何地方。","blank":false,"file":"assets/q52/q-d-3.webp","image":"assets/q52/q-d-3.webp"},{"id":"q-d-4","suit":"d","suitSymbol":"♦","suitName":"方块","rank":"4","name":"澹台灭明","direction":"in","intensity":2,"affirmation":"我走正路，不抄近道；不因私情打扰公事。","blank":false,"file":"assets/q52/q-d-4.webp","image":"assets/q52/q-d-4.webp"},{"id":"q-d-5","suit":"d","suitSymbol":"♦","suitName":"方块","rank":"5","name":"季康子","direction":"act","intensity":2,"affirmation":"我愿先把自己站正，再要求别人。","blank":false,"file":"assets/q52/q-d-5.webp","image":"assets/q52/q-d-5.webp"},{"id":"q-d-6","suit":"d","suitSymbol":"♦","suitName":"方块","rank":"6","name":"鲁哀公","direction":"act","intensity":2,"affirmation":"我愿把正直的人放在前面，让公义有位置。","blank":false,"file":"assets/q52/q-d-6.webp","image":"assets/q52/q-d-6.webp"},{"id":"q-d-7","suit":"d","suitSymbol":"♦","suitName":"方块","rank":"7","name":"齐景公","direction":"down","intensity":1,"affirmation":"我知道自己的分量，也知道时代不一定给我位置。","blank":false,"file":"assets/q52/q-d-7.webp","image":"assets/q52/q-d-7.webp"},{"id":"q-d-8","suit":"d","suitSymbol":"♦","suitName":"方块","rank":"8","name":"桀溺","direction":"down","intensity":1,"affirmation":"我知道世界很大，但我只负责身边这一瓢水。","blank":false,"file":"assets/q52/q-d-8.webp","image":"assets/q52/q-d-8.webp"},{"id":"q-d-9","suit":"d","suitSymbol":"♦","suitName":"方块","rank":"9","name":"柳下惠","direction":"down","intensity":2,"affirmation":"我守住直道，也允许自己被时代误解。","blank":false,"file":"assets/q52/q-d-9.webp","image":"assets/q52/q-d-9.webp"},{"id":"q-d-10","suit":"d","suitSymbol":"♦","suitName":"方块","rank":"10","name":"管仲","direction":"act","intensity":2,"affirmation":"我承认自己的器量有限，也愿意把才能用在更大的秩序上。","blank":false,"file":"assets/q52/q-d-10.webp","image":"assets/q52/q-d-10.webp"},{"id":"q-d-J","suit":"d","suitSymbol":"♦","suitName":"方块","rank":"J","name":"子服景伯","direction":"out","intensity":1,"affirmation":"我愿为朋友说一句公道话，但不让怒气替我拿刀。","blank":false,"file":"assets/q52/q-d-J.webp","image":"assets/q52/q-d-J.webp"},{"id":"q-d-Q","suit":"d","suitSymbol":"♦","suitName":"方块","rank":"Q","name":"叔孙武叔","direction":"out","intensity":1,"affirmation":"我不靠贬低别人的高度，来抬高自己。","blank":false,"file":"assets/q52/q-d-Q.webp","image":"assets/q52/q-d-Q.webp"},{"id":"q-d-K","suit":"d","suitSymbol":"♦","suitName":"方块","rank":"K","name":"周文王","direction":"up","intensity":2,"affirmation":"我愿意让克制成为力量，让文德成为真正的根基。","blank":false,"file":"assets/q52/q-d-K.webp","filled":true,"fill":"三分天下有其二，以服事殷。周之德，其可谓至德也已矣。","fillSource":"《论语·泰伯第八》","fillNote":"","image":"assets/q52/q-d-K.webp"},{"id":"q-c-A","suit":"c","suitSymbol":"♣","suitName":"梅花","rank":"A","name":"子游","direction":"out","intensity":3,"affirmation":"我愿在亲近中保持分寸，在劝告中留有余地。","blank":false,"file":"assets/q52/q-c-A.webp","image":"assets/q52/q-c-A.webp"},{"id":"q-c-2","suit":"c","suitSymbol":"♣","suitName":"梅花","rank":"2","name":"子夏","direction":"act","intensity":2,"affirmation":"我愿把学习和做事互相喂养，不让它们分开。","blank":false,"file":"assets/q52/q-c-2.webp","image":"assets/q52/q-c-2.webp"},{"id":"q-c-3","suit":"c","suitSymbol":"♣","suitName":"梅花","rank":"3","name":"曾皙","direction":"down","intensity":1,"affirmation":"我允许自己在春风里停一下，再走进生活。","blank":false,"file":"assets/q52/q-c-3.webp","image":"assets/q52/q-c-3.webp"},{"id":"q-c-4","suit":"c","suitSymbol":"♣","suitName":"梅花","rank":"4","name":"子张","direction":"up","intensity":2,"affirmation":"我愿把信念拿稳，也把德行放大。","blank":false,"file":"assets/q52/q-c-4.webp","image":"assets/q52/q-c-4.webp"},{"id":"q-c-5","suit":"c","suitSymbol":"♣","suitName":"梅花","rank":"5","name":"孔鲤","direction":"in","intensity":2,"affirmation":"我愿在诗与礼里，学会说话，也学会站住。","blank":false,"file":"assets/q52/q-c-5.webp","image":"assets/q52/q-c-5.webp"},{"id":"q-c-6","suit":"c","suitSymbol":"♣","suitName":"梅花","rank":"6","name":"申枨","direction":"in","intensity":2,"affirmation":"我看清自己的欲望，才谈得上真正的刚强。","blank":false,"file":"assets/q52/q-c-6.webp","image":"assets/q52/q-c-6.webp"},{"id":"q-c-7","suit":"c","suitSymbol":"♣","suitName":"梅花","rank":"7","name":"宓不齐","direction":"up","intensity":2,"affirmation":"我愿在平凡的地方，活出一个君子的样子。","blank":false,"file":"assets/q52/q-c-7.webp","image":"assets/q52/q-c-7.webp"},{"id":"q-c-8","suit":"c","suitSymbol":"♣","suitName":"梅花","rank":"8","name":"子羔","direction":"in","intensity":1,"affirmation":"我不怕被看见笨拙；我愿意在笨拙里慢慢学会担当。","blank":false,"file":"assets/q52/q-c-8.webp","image":"assets/q52/q-c-8.webp"},{"id":"q-c-9","suit":"c","suitSymbol":"♣","suitName":"梅花","rank":"9","name":"公伯寮","direction":"out","intensity":1,"affirmation":"我不让谗言替我定义朋友，也不让它替我定义天命。","blank":false,"file":"assets/q52/q-c-9.webp","image":"assets/q52/q-c-9.webp"},{"id":"q-c-10","suit":"c","suitSymbol":"♣","suitName":"梅花","rank":"10","name":"师冕","direction":"out","intensity":1,"affirmation":"我愿意放慢一点，把台阶、席位和方向说给看不见的人听。","blank":false,"file":"assets/q52/q-c-10.webp","filled":true,"fill":"固相师之道也。","fillSource":"《论语·卫灵公第十五》","fillNote":"","image":"assets/q52/q-c-10.webp"},{"id":"q-c-J","suit":"c","suitSymbol":"♣","suitName":"梅花","rank":"J","name":"史鱼","direction":"up","intensity":3,"affirmation":"我愿在顺境与逆境里，都守住同一支直箭。","blank":false,"file":"assets/q52/q-c-J.webp","image":"assets/q52/q-c-J.webp"},{"id":"q-c-Q","suit":"c","suitSymbol":"♣","suitName":"梅花","rank":"Q","name":"禹","direction":"act","intensity":2,"affirmation":"我愿把功劳放在身后，把沟渠与道路修到别人脚下。","blank":false,"file":"assets/q52/q-c-Q.webp","image":"assets/q52/q-c-Q.webp"},{"id":"q-c-K","suit":"c","suitSymbol":"♣","suitName":"梅花","rank":"K","name":"汤","direction":"down","intensity":2,"affirmation":"我愿先认自己的那一份过错，再把过错交还责任。","blank":false,"file":"assets/q52/q-c-K.webp","image":"assets/q52/q-c-K.webp"}];
+const META = {
+  directions: {
+    in: { label: '向内 · 观心', arrow: '↘', desc: '把目光收回，看见自己的念头与呼吸。' },
+    up: { label: '向上 · 立志', arrow: '↑', desc: '把今天立成一个更高的自己。' },
+    out: { label: '向外 · 待人', arrow: '↗', desc: '把善意放进与人的关系里。' },
+    act: { label: '向前 · 力行', arrow: '→', desc: '把道理走成一步行动。' },
+    down: { label: '向下 · 安顿', arrow: '↓', desc: '把心放稳，接住此刻。' }
+  },
+  intensities: {
+    1: { label: '一阶 · 微劝', short: '微劝', desc: '像一滴水，轻轻提醒。' },
+    2: { label: '二阶 · 正劝', short: '正劝', desc: '把话说清楚，正正地劝。' },
+    3: { label: '三阶 · 强劝', short: '强劝', desc: '不绕弯子，一句当头。' }
+  },
+  suits: {
+    s: { label: '黑桃', symbol: '♠', order: 0 },
+    h: { label: '红桃', symbol: '♥', order: 1 },
+    d: { label: '方块', symbol: '♦', order: 2 },
+    c: { label: '梅花', symbol: '♣', order: 3 }
+  }
+};
+const STORE_KEY = 'xingtan.q52.draws.v1';
+const TZ = 8 * 60 * 60 * 1000;
+const $ = (s, root = document) => root.querySelector(s);
+const $$ = (s, root = document) => Array.from(root.querySelectorAll(s));
+const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const pad = (n) => String(n).padStart(2, '0');
+const BY_ID = Object.fromEntries(Q52.map((c) => [c.id, c]));
+const order = { A: 1, '2': 2, '3': 3, '4': 4, '5': 5, '6': 6, '7': 7, '8': 8, '9': 9, '10': 10, J: 11, Q: 12, K: 13 };
+function dayKey(now = new Date()) { return new Date(now.getTime() + TZ).toISOString().slice(0, 10); }
+function nextReset(now = new Date()) { const shifted = new Date(now.getTime() + TZ); return Date.UTC(shifted.getUTCFullYear(), shifted.getUTCMonth(), shifted.getUTCDate() + 1) - TZ; }
+function formatDay(key) { const [y, m, d] = key.split('-').map(Number); const wd = '日一二三四五六'[new Date(Date.UTC(y, m - 1, d)).getUTCDay()]; return `${m} 月 ${d} 日 · 周${wd}`; }
+function greeting() { const h = new Date().getHours(); if (h < 5) return '夜深了'; if (h < 11) return '早安'; if (h < 14) return '午安'; if (h < 18) return '下午好'; return '晚上好'; }
+function countdownText(ms) { const total = Math.max(0, Math.ceil(ms / 1000)); return `${pad(Math.floor(total / 3600))}:${pad(Math.floor((total % 3600) / 60))}:${pad(total % 60)}`; }
+function loadRecords() { try { const raw = JSON.parse(localStorage.getItem(STORE_KEY) || '{}'); return raw && typeof raw === 'object' ? raw : {}; } catch (e) { return {}; } }
+function saveRecords() { try { localStorage.setItem(STORE_KEY, JSON.stringify(records)); } catch (e) {} }
+function cardLabel(c) { return `${c.suitName}${c.rank} ${c.name}`; }
+function cardById(id) { return BY_ID[id] || null; }
+function starsHTML(n) { return [1, 2, 3].map((i) => `<span class="qstar ${n >= i ? 'is-on' : ''}"></span>`).join(''); }
+let records = loadRecords();
+let currentDay = dayKey();
+let gallerySuit = 'all';
+let toastTimer;
+function setTodayMeta() { $('#topDate').textContent = formatDay(currentDay); $('#greet').textContent = greeting(); }
+function renderToday() {
+  currentDay = dayKey();
+  setTodayMeta();
+  const rec = records[currentDay];
+  const card = rec ? cardById(rec.cardId) : null;
+  const noDraw = $('#noDraw');
+  const hasDraw = $('#hasDraw');
+  if (card) {
+    $('#hero').hidden = true;
+    noDraw.hidden = true;
+    hasDraw.hidden = false;
+    $('#qimg').src = card.image;
+    $('#qimg').alt = `${cardLabel(card)}，${card.affirmation}`;
+    $('#qblank').hidden = !card.blank;
+    const dir = META.directions[card.direction] || {};
+    const inten = META.intensities[card.intensity] || {};
+    $('#drawMeta').textContent = `${cardLabel(card)} · ${inten.label || ''}`;
+    $('#qArrow').textContent = dir.arrow || '';
+    $('#qDirection').textContent = dir.label || '';
+    $('#qStars').innerHTML = starsHTML(card.intensity);
+    $('#qIntensity').textContent = inten.label || '';
+    $('#qAff').textContent = card.affirmation || '';
+    $('#qNote').textContent = card.blank ? '这张原图留白，等主编补句；原图未改，先读它的信念赋能。' : '';
+    updateCountdown();
+  } else {
+    $('#hero').hidden = false;
+    hasDraw.hidden = true;
+    noDraw.hidden = false;
+    $('#drawBtn').disabled = false;
+    $('#drawBtn').textContent = '抽今日一签';
+  }
+}
+function updateCountdown() { const el = $('#countdownTime'); if (!el) return; const left = nextReset() - Date.now(); el.textContent = countdownText(left); if (left <= 0) currentDay = dayKey(); }
+function draw() {
+  if (records[currentDay]) return;
+  const btn = $('#drawBtn'); if (btn.disabled) return;
+  btn.disabled = true; btn.textContent = '正在请签…';
+  try { navigator.vibrate && navigator.vibrate(10); } catch (e) {}
+  setTimeout(() => {
+    const card = Q52[Math.floor(Math.random() * Q52.length)];
+    records[currentDay] = { cardId: card.id, dateKey: currentDay, drawnAt: Date.now() };
+    saveRecords();
+    renderToday();
+    toast('今日一签已落定');
+  }, 650);
+}
+function renderFilters() {
+  const opts = [{ key: 'all', label: '全部' }, { key: 's', label: '黑桃' }, { key: 'h', label: '红桃' }, { key: 'd', label: '方块' }, { key: 'c', label: '梅花' }];
+  $('#filters').innerHTML = opts.map((o) => `<button class="filter ${gallerySuit === o.key ? 'is-active' : ''}" type="button" data-suit="${o.key}">${o.label}</button>`).join('');
+}
+function renderGallery() {
+  renderFilters();
+  const cards = Q52.filter((c) => gallerySuit === 'all' || c.suit === gallerySuit);
+  $('#galleryGrid').innerHTML = cards.map((c) => `<button class="thumb" type="button" data-card="${c.id}"><img src="${c.image}" alt="${esc(cardLabel(c))}">${c.blank ? '<span class="thumb__blank">留白</span>' : ''}<span class="thumb__label">${esc(cardLabel(c))}</span></button>`).join('');
+}
+function renderHistory() {
+  const keys = Object.keys(records).sort((a, b) => (a < b ? 1 : a > b ? -1 : 0));
+  const host = $('#historyList');
+  if (!keys.length) { host.innerHTML = '<div class="empty-state"><strong>第一签，留给今天</strong><p>每天抽一张，旧签会在这里慢慢长成一册。</p></div>'; return; }
+  host.innerHTML = `<div class="gallery-head"><span>共 ${keys.length} 签</span><span>点开可放大</span></div><div class="history-list">` + keys.map((key) => {
+    const rec = records[key]; const c = cardById(rec.cardId); if (!c) return '';
+    const dir = META.directions[c.direction] || {};
+    const inten = META.intensities[c.intensity] || {};
+    return `<button class="hist" type="button" data-card="${c.id}"><img src="${c.image}" alt=""><span class="hist__copy"><span class="hist__date">${esc(formatDay(key))}</span><span class="hist__name">${esc(cardLabel(c))}</span><span class="hist__meta">${esc(dir.label || '')} · ${esc(inten.label || '')}</span></span><span class="hist__arrow">›</span></button>`;
+  }).join('') + '</div>';
+}
+function renderGuide() {
+  const dirs = Object.values(META.directions).map((d) => `<div class="direction"><span class="direction__arrow">${esc(d.arrow)}</span><div><span class="direction__label">${esc(d.label)}</span><span class="direction__desc">${esc(d.desc)}</span></div></div>`).join('');
+  const levels = Object.values(META.intensities).map((l, i) => `<div class="level"><div class="level__stars">${[0, 1, 2].map((n) => `<span class="level__star ${i >= n ? 'is-on' : ''}"></span>`).join('')}</div><span class="level__name">${esc(l.label)}</span><span class="level__desc">${esc(l.desc)}</span></div>`).join('');
+  const filled = Q52.filter((c) => c.filled).map((c) => `<p><b>${esc(c.suitName + c.rank + ' ' + c.name)}</b>：${esc(c.fill)} <span>${esc(c.fillSource || '')}</span>${c.fillNote ? `<br><span class="fill-note">${esc(c.fillNote)}</span>` : ''}</p>`).join('');
+  $('#guideBody').innerHTML = `
+    <div class="guide-block"><span class="guide-label">Q版五十二牌</span><div class="rule-box"><p>四花色，每花色十三张：A、2–10、J、Q、K，共 52 张，没有王牌。</p><p>牌位以《清单_52牌位》为准；《A–9 三十六牌位旧版留痕》只作版本对照。</p><p>人物形象与问句使用你提供的 Q版人物牌；本版只做屏幕压缩，不改画面。</p></div></div>
+    <div class="guide-block"><span class="guide-label">五个方向</span><div class="directions">${dirs}</div></div>
+    <div class="guide-block"><span class="guide-label">三阶劝善</span><div>${levels}</div></div>
+    <div class="guide-block"><span class="guide-label">每日规则</span><div class="rule-box"><p>每天 00:00（北京时间）重置，一天只抽一张。</p><p>H5 预览版记录只保存在这台设备；小程序版使用微信云开发。</p><p>这是独立的 Q版五十二牌版，旧的 54 张论语牌 + 49 张彩虹卡版仍在另一文件里。</p></div></div>
+    <div class="guide-block"><span class="guide-label">四张原图留白已补</span><div class="rule-box"><p>本版在你提供的 4 张留白原图上补了问句（原图仍保留在来源文件夹，另存一份补句版）：</p>${filled}<p>除这 4 张外，其余 48 张的问句与出处沿用原图。方向、劝善阶与信念赋能为编辑标注。</p></div></div>
+    <div class="guide-block"><span class="guide-label">本地预览</span><div class="rule-box"><p>本文件是 H5 预览版，不需要联网；一天只能抽一张，抽后锁定到次日 00:00。</p><p>H5 的每日状态保存在浏览器本地；清理浏览器数据会重置。要在微信里跨设备锁定每日状态，需要使用小程序工程的微信云开发。</p></div></div>`;
+}
+function switchTab(name) {
+  $$('.tabbar button').forEach((b) => b.classList.toggle('is-active', b.dataset.tab === name));
+  $$('.panel').forEach((p) => { p.hidden = p.id !== 'panel-' + name; });
+  if (name === 'deck') renderGallery();
+  if (name === 'history') renderHistory();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+function toast(msg) { const el = $('#toast'); el.textContent = msg; el.classList.add('is-visible'); clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove('is-visible'), 2200); }
+function copyText(text) { if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(text).then(() => toast('分享文案已复制')).catch(() => fallbackCopy(text)); } else fallbackCopy(text); }
+function fallbackCopy(text) { const ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0'; ta.style.top = '-1000px'; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); toast('分享文案已复制'); } catch (e) { toast('复制失败，请手动选择文字'); } ta.remove(); }
+function shareText() {
+  const rec = records[currentDay]; if (!rec) return '';
+  const c = cardById(rec.cardId); if (!c) return '';
+  const dir = META.directions[c.direction] || {};
+  const inten = META.intensities[c.intensity] || {};
+  return `我今早抽到「孔子杏坛问道 · ${cardLabel(c)}」。\n${dir.label} · ${inten.label}\n信念赋能：${c.affirmation}`;
+}
+function saveCard() {
+  const rec = records[currentDay]; if (!rec) return;
+  const c = cardById(rec.cardId); if (!c) return;
+  const a = document.createElement('a');
+  a.href = c.image;
+  a.download = `孔子杏坛问道_${c.suitName}${c.rank}_${c.name}.webp`;
+  document.body.appendChild(a); a.click(); a.remove();
+  toast('牌面已保存，可发给吉星');
+}
+function openLightbox(id) {
+  const c = cardById(id); if (!c) return;
+  const dir = META.directions[c.direction] || {};
+  const inten = META.intensities[c.intensity] || {};
+  $('#lightboxImg').src = c.image;
+  $('#lightboxImg').alt = `${cardLabel(c)}，${c.affirmation}`;
+  $('#lightboxName').textContent = cardLabel(c);
+  $('#lightboxMeta').textContent = `${dir.label} · ${inten.label}`;
+  $('#lightboxAff').textContent = `信念赋能：${c.affirmation}`;
+  $('#lightboxNote').textContent = c.blank ? '这张原图留白，待主编补句；原图未改。' : '';
+  $('#lightbox').hidden = false;
+  document.body.classList.add('is-locked');
+  $('#lightboxClose').focus();
+}
+function closeLightbox() { $('#lightbox').hidden = true; document.body.classList.remove('is-locked'); }
+$('#filters').addEventListener('click', (e) => { const f = e.target.closest('.filter'); if (!f) return; gallerySuit = f.dataset.suit; renderGallery(); });
+$('#galleryGrid').addEventListener('click', (e) => { const t = e.target.closest('.thumb'); if (t) openLightbox(t.dataset.card); });
+$('#historyList').addEventListener('click', (e) => { const t = e.target.closest('.hist'); if (t) openLightbox(t.dataset.card); });
+$('#lightbox').addEventListener('click', (e) => { if (e.target === $('#lightbox') || e.target.closest('#lightboxClose')) closeLightbox(); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('#lightbox').hidden) closeLightbox(); });
+$('#drawBtn').addEventListener('click', draw);
+$('#saveBtn').addEventListener('click', saveCard);
+$('#copyBtn').addEventListener('click', () => { const t = shareText(); if (t) copyText(t); });
+$$('.tabbar button').forEach((b) => b.addEventListener('click', () => switchTab(b.dataset.tab)));
+setTodayMeta();
+renderToday();
+renderGallery();
+renderHistory();
+renderGuide();
+setInterval(() => {
+  const now = dayKey();
+  if (now !== currentDay) { currentDay = now; renderToday(); renderHistory(); }
+  else if (records[currentDay]) updateCountdown();
+  setTodayMeta();
+}, 1000);
+</script>
+</body>
+</html>

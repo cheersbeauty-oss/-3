@@ -1,0 +1,527 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>杏坛一签 · 抽牌界面</title>
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#e8dece;color:#241f18;font-family:"Songti SC","STSong","Noto Serif CJK SC",serif;-webkit-font-smoothing:antialiased}
+button{font:inherit;cursor:pointer}
+button:focus-visible{outline:2px solid #a13b2c;outline-offset:3px}
+img{display:block}
+.app{width:min(100%,480px);min-height:100vh;margin:0 auto;position:relative;overflow-x:hidden;background:#f4ecde;padding-bottom:150px}
+.app::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(620px 470px at 90% 2%,rgba(255,252,244,.95),rgba(255,252,244,0) 68%),radial-gradient(560px 500px at 2% 26%,rgba(255,248,234,.7),rgba(255,248,234,0) 70%)}
+@media (min-width:620px){
+  body{background:#e5dbc9;padding:22px 0}
+  .app{min-height:calc(100vh - 44px);border-radius:26px;box-shadow:0 30px 80px rgba(55,40,20,.18);overflow:hidden}
+}
+.top{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:26px 24px 0}
+.brand{display:flex;align-items:center;gap:11px}
+.brand__seal{width:35px;height:35px;flex:0 0 auto;display:grid;place-items:center;border:1.5px solid #a13b2c;border-radius:3px;color:#a13b2c;font-size:21px;line-height:1;transform:rotate(-4deg)}
+.brand__name{display:block;font-size:21px;line-height:1.15;letter-spacing:2px;color:#2c241b}
+.brand__sub{display:block;margin-top:3px;font-size:10.5px;line-height:1.2;letter-spacing:2px;color:#8b7b65}
+.top__date{font-size:12px;letter-spacing:1px;color:#83735d;text-align:right;white-space:nowrap}
+main{position:relative;z-index:1;padding:0 24px}
+.panel{padding-top:0}
+.eyebrow{display:flex;align-items:center;gap:10px;margin-top:37px;font-family:"Cormorant Garamond","Times New Roman",serif;font-size:11px;letter-spacing:4px;color:#7e705d}
+.eyebrow::before{content:"";width:20px;height:1px;background:#a13b2c;opacity:.7}
+.greet{margin-top:22px;font-size:24px;line-height:1.35;letter-spacing:2px;color:#4b3c2a}
+.hero-title{margin:6px 0 0;font-size:34px;line-height:1.35;letter-spacing:1px;font-weight:400;color:#261e16}
+.hero-title em{font-style:normal;color:#a13b2c}
+.hero-sub{margin:14px 0 0;font-size:13px;line-height:1.8;letter-spacing:.5px;color:#81725e}
+.preview-note{display:inline-block;margin-top:22px;padding:4px 8px;border:1px solid rgba(35,31,25,.16);border-radius:2px;font-size:10.5px;letter-spacing:1px;color:#96846b}
+.choose{margin-top:30px}
+.choose__label{display:block;font-size:13px;letter-spacing:2px;color:#6d5b46}
+.pools{display:flex;gap:8px;margin-top:11px}
+.pool{position:relative;flex:1;display:flex;align-items:center;gap:9px;min-height:68px;padding:10px;border:1px solid rgba(35,31,25,.13);border-radius:7px;background:rgba(255,250,241,.42);text-align:left}
+.pool.is-active{border-color:#a13b2c;background:rgba(255,248,236,.92)}
+.pool__seal{width:30px;height:30px;flex:0 0 auto;display:grid;place-items:center;border:1px solid #9f3628;border-radius:3px;color:#9f3628;font-size:17px;line-height:1}
+.pool__seal--rainbow{border-color:#8c6a3d;color:#8c6a3d;font-size:14px}
+.pool__copy{display:flex;flex-direction:column;min-width:0}
+.pool__name{font-size:15px;line-height:1.25;color:#342a20}
+.pool__meta{margin-top:3px;font-size:10px;line-height:1.3;letter-spacing:.5px;color:#8b7b65}
+.pool__tick{position:absolute;right:8px;top:7px;font-size:12px;color:#a13b2c}
+.back-wrap{display:flex;justify-content:center;margin-top:30px}
+.backcard{position:relative;width:min(300px,78vw);aspect-ratio:578/754;overflow:hidden;padding:30px 22px;border-radius:16px;background:#2d251b;color:#f2e6d2;box-shadow:0 25px 55px rgba(52,37,18,.28),0 6px 14px rgba(52,37,18,.14)}
+.backcard--rainbow{background:linear-gradient(160deg,#3a2d1f,#5d4d3b)}
+.backcard__ring{position:absolute;right:-105px;top:66px;width:320px;height:320px;border:1px solid rgba(244,232,210,.22);border-radius:50%;box-shadow:0 0 0 30px rgba(244,232,210,.035)}
+.backcard__brand{position:absolute;left:24px;top:27px;font-size:12px;letter-spacing:4px;color:rgba(243,231,209,.7)}
+.backcard__big{position:absolute;left:50%;top:47%;transform:translate(-50%,-50%);font-size:90px;line-height:1;letter-spacing:4px;color:rgba(249,239,221,.94)}
+.backcard__pool{position:absolute;left:0;right:0;top:64%;text-align:center;font-size:14px;letter-spacing:6px;color:rgba(245,230,207,.76)}
+.backcard__rule{position:absolute;left:50%;bottom:78px;width:40px;height:1px;transform:translateX(-50%);background:rgba(245,230,207,.4)}
+.backcard__hint{position:absolute;left:0;right:0;bottom:49px;text-align:center;font-size:11px;letter-spacing:1.5px;color:rgba(245,230,207,.62)}
+.backcard--rainbow::before,.backcard--rainbow::after{content:"";position:absolute;left:0;right:0;height:7px;background:linear-gradient(90deg,#C75B4A,#D58A4A,#D3B04C,#6E9A6B,#5C86A6,#5E639C,#9270A2);opacity:.92}
+.backcard--rainbow::before{top:0}.backcard--rainbow::after{bottom:0;transform:scaleX(-1)}
+.draw-btn{display:block;width:100%;min-height:52px;margin-top:25px;border:0;border-radius:5px;background:#a13b2c;color:#fff7e9;font-size:16px;letter-spacing:2px;line-height:52px}
+#drawBtn{position:fixed;left:50%;bottom:calc(58px + env(safe-area-inset-bottom) + 12px);transform:translateX(-50%);width:min(calc(100vw - 48px),432px);z-index:75;margin:0;box-shadow:0 10px 26px rgba(60,35,20,.22)}
+.draw-btn[disabled]{opacity:.72;cursor:default}
+.hint{display:block;margin:13px 0 0;text-align:center;font-size:11px;line-height:1.6;color:#9b8a73}
+.drawn-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-top:27px;margin-bottom:13px}
+.drawn-head span:first-child{font-size:12px;letter-spacing:2px;color:#a13b2c}
+.drawn-head span:last-child{font-size:11px;color:#84735e}
+.countdown{display:flex;align-items:baseline;justify-content:center;gap:8px;margin-top:16px;font-size:12px;letter-spacing:1px;color:#8d7a62}
+.countdown b{font-family:"Times New Roman",serif;font-size:19px;font-weight:400;letter-spacing:1.5px;color:#3f3324;line-height:1}
+.actions{display:flex;gap:8px;margin-top:16px}
+.action-btn{flex:1;min-height:42px;border:1px solid rgba(35,31,25,.3);border-radius:4px;background:rgba(255,250,241,.4);color:#372f25;font-size:13px;letter-spacing:1px}
+.action-btn--ghost{border-color:rgba(35,31,25,.16);color:#89775f;font-size:11.5px}
+.foot{margin-top:38px;padding:16px 0 30px;border-top:1px solid rgba(35,31,25,.07);text-align:center;font-size:10.5px;line-height:1.7;color:#a08f77}
+/* card */
+.cf{position:relative;overflow:hidden;padding:27px 25px 22px;border:1px solid rgba(74,55,33,.16);border-radius:17px;background:#e6d2b6;color:#2b241c;box-shadow:0 22px 52px rgba(70,50,25,.18),0 5px 13px rgba(70,50,25,.08);animation:card-in .55s cubic-bezier(.22,1,.36,1) both}
+@keyframes card-in{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+.cf__halo{position:absolute;right:-105px;top:40px;width:350px;height:350px;border:1px solid rgba(255,250,238,.35);border-radius:50%;box-shadow:0 0 0 32px rgba(255,250,238,.06);pointer-events:none}
+.cf--lunyu{background-color:#e6d2b6;background-image:radial-gradient(380px 260px at 55% 20%,rgba(255,248,235,.72),rgba(255,248,235,0) 72%),linear-gradient(155deg,rgba(242,228,206,.95),rgba(215,192,160,.96));border-color:rgba(74,55,33,.22)}
+.cf--rainbow{background-color:#fff9ef;background-image:radial-gradient(330px 230px at 80% 8%,rgba(255,251,240,.9),rgba(255,251,240,0) 72%),linear-gradient(160deg,rgba(255,250,240,.98),rgba(247,237,222,.98));border-color:rgba(75,58,38,.14)}
+.cf--rainbow.cf--red{background-image:radial-gradient(370px 270px at 80% 4%,rgba(199,91,74,.18),rgba(255,250,240,0) 68%),linear-gradient(160deg,rgba(255,250,240,.98),rgba(247,237,222,.98))}
+.cf--rainbow.cf--orange{background-image:radial-gradient(370px 270px at 80% 4%,rgba(213,138,74,.20),rgba(255,250,240,0) 68%),linear-gradient(160deg,rgba(255,250,240,.98),rgba(247,237,222,.98))}
+.cf--rainbow.cf--yellow{background-image:radial-gradient(370px 270px at 80% 4%,rgba(211,176,76,.22),rgba(255,250,240,0) 68%),linear-gradient(160deg,rgba(255,250,240,.98),rgba(247,237,222,.98))}
+.cf--rainbow.cf--green{background-image:radial-gradient(370px 270px at 80% 4%,rgba(110,154,107,.20),rgba(255,250,240,0) 68%),linear-gradient(160deg,rgba(255,250,240,.98),rgba(247,237,222,.98))}
+.cf--rainbow.cf--blue{background-image:radial-gradient(370px 270px at 80% 4%,rgba(92,134,166,.20),rgba(255,250,240,0) 68%),linear-gradient(160deg,rgba(255,250,240,.98),rgba(247,237,222,.98))}
+.cf--rainbow.cf--indigo{background-image:radial-gradient(370px 270px at 80% 4%,rgba(94,99,156,.20),rgba(255,250,240,0) 68%),linear-gradient(160deg,rgba(255,250,240,.98),rgba(247,237,222,.98))}
+.cf--rainbow.cf--violet{background-image:radial-gradient(370px 270px at 80% 4%,rgba(146,112,162,.22),rgba(255,250,240,0) 68%),linear-gradient(160deg,rgba(255,250,240,.98),rgba(247,237,222,.98))}
+.cf__top{position:relative;z-index:1;display:flex;align-items:center;gap:11px}
+.cf__seal{width:36px;height:36px;flex:0 0 auto;display:grid;place-items:center;border:1px solid #9f3628;border-radius:3px;color:#9f3628;font-size:21px;line-height:1;transform:rotate(-3deg)}
+.cf--rainbow .cf__seal{border-color:rgba(126,96,56,.55);color:#6d5738;font-size:17px}
+.cf__meta{flex:1;min-width:0;display:flex;flex-direction:column}
+.cf__pool{font-size:10px;line-height:1.2;letter-spacing:2px;color:#816f58}
+.cf__name{margin-top:3px;font-size:16px;line-height:1.3;letter-spacing:1px;color:#3a3025}
+.cf__strength{flex:0 0 auto;display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.cf__stars{display:flex;gap:5px}
+.cf__star{width:8px;height:8px;border:1px solid rgba(55,44,30,.38);border-radius:50%}
+.cf__star.is-on{background:#a13b2c;border-color:#a13b2c}
+.cf--rainbow .cf__star.is-on{background:#8c6a3d;border-color:#8c6a3d}
+.cf__level{font-size:11px;letter-spacing:1px;color:#7e6d57}
+.cf__direction{position:relative;z-index:1;display:flex;align-items:center;gap:7px;margin-top:22px;font-size:12px;letter-spacing:2px;color:#6e5d47}
+.cf__arrow{font-family:"Times New Roman",serif;font-size:19px;line-height:1;color:#a13b2c}
+.cf--rainbow .cf__arrow{color:#8c6a3d}
+.cf__quote{position:relative;z-index:1;margin:13px 0 0;font-family:"Kaiti SC","STKaiti","KaiTi","Songti SC",serif;font-size:29px;line-height:1.65;letter-spacing:.5px;color:#2b2218}
+.cf__attrib{position:relative;z-index:1;display:flex;flex-direction:column;gap:4px;margin-top:14px}
+.cf__source{font-size:12px;line-height:1.5;color:#7c6a54}
+.cf__trace{font-size:11px;line-height:1.5;color:#9a8870}
+.cf__rule{position:relative;z-index:1;height:1px;margin:20px 0 16px;background:linear-gradient(90deg,rgba(83,61,35,.22),rgba(83,61,35,.06) 70%,rgba(83,61,35,0))}
+.cf__aff-label{position:relative;z-index:1;font-size:10px;letter-spacing:3px;color:#8c7860}
+.cf__aff{position:relative;z-index:1;margin:7px 0 0;font-size:17px;line-height:1.8;color:#4c3d2a}
+.cf__bottom{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:20px}
+.cf__motto{font-size:10px;letter-spacing:2px;color:#9b876d}
+.cf__spectrum{display:flex;align-items:center;gap:5px}
+.cf__dot{width:6px;height:6px;border-radius:50%;opacity:.4}
+.cf__dot.is-current{width:10px;height:10px;opacity:1;box-shadow:0 0 0 3px rgba(255,255,255,.55)}
+.cf__dot--red{background:#C75B4A}.cf__dot--orange{background:#D58A4A}.cf__dot--yellow{background:#D3B04C}.cf__dot--green{background:#6E9A6B}.cf__dot--blue{background:#5C86A6}.cf__dot--indigo{background:#5E639C}.cf__dot--violet{background:#9270A2}
+/* history */
+.head-title{margin:37px 0 0;font-size:34px;line-height:1.25;font-weight:400;color:#261e16}
+.head-sub{margin:12px 0 0;font-size:13px;line-height:1.8;color:#81725e}
+.count{margin-top:26px;padding-top:14px;border-top:1px solid rgba(35,31,25,.09);font-size:12px;letter-spacing:2px;color:#85745e}
+.history-list{margin-top:14px}
+.record{margin-bottom:10px;border:1px solid rgba(35,31,25,.11);border-radius:6px;background:rgba(255,250,241,.46)}
+.record summary{list-style:none;padding:15px 15px 13px;cursor:pointer}
+.record summary::-webkit-details-marker{display:none}
+.record__head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.record__date{font-size:11px;letter-spacing:1px;color:#8a7860}
+.record__pool{padding:2px 7px;border:1px solid rgba(35,31,25,.12);border-radius:3px;font-size:10px;letter-spacing:1px;color:#6f5e48}
+.record__pool.rainbow{color:#8c6a3d;border-color:rgba(140,106,61,.25)}
+.record__quote{display:block;margin-top:11px;font-family:"Kaiti SC","STKaiti","KaiTi","Songti SC",serif;font-size:21px;line-height:1.55;color:#2c241a}
+.record__meta{display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:9px;font-size:11px;color:#8c7960}
+.record__toggle{margin-top:9px;text-align:right;font-size:10.5px;letter-spacing:1px;color:#a99376}
+.record__more{padding:0 15px 15px;border-top:1px solid rgba(35,31,25,.08);margin-top:0}
+.record__aff{display:block;margin-top:12px;font-size:14px;line-height:1.8;color:#4c3d2a}
+.record__source-row{display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:9px;font-size:11px;color:#99866d}
+.empty-state{margin-top:40px;padding:45px 20px;border-top:1px solid rgba(35,31,25,.08);border-bottom:1px solid rgba(35,31,25,.08);text-align:center}
+.empty-state strong{display:block;font-size:24px;font-weight:400;color:#2c241b}
+.empty-state p{margin:10px 0 0;font-size:13px;line-height:1.8;color:#81725e}
+/* guide */
+.guide-block{margin-top:30px;padding-top:17px;border-top:1px solid rgba(35,31,25,.09)}
+.guide-label{display:block;font-size:12px;letter-spacing:3px;color:#a13b2c}
+.guide-pools{display:flex;gap:8px;margin-top:11px}
+.guide-pool{flex:1;padding:14px;border:1px solid rgba(35,31,25,.12);border-radius:6px;background:rgba(255,250,241,.45)}
+.guide-pool b{display:block;font-size:18px;font-weight:400;color:#2f261c}
+.guide-pool small{display:block;margin-top:3px;font-family:"Times New Roman",serif;color:#a13b2c}
+.guide-pool p{margin:8px 0 0;font-size:11px;line-height:1.6;color:#87745d}
+.directions{margin-top:8px}
+.direction{display:flex;align-items:flex-start;gap:11px;padding:11px 0;border-bottom:1px solid rgba(35,31,25,.06)}
+.direction:last-child{border-bottom:0}
+.direction__arrow{width:22px;flex:0 0 auto;text-align:center;font-family:"Times New Roman",serif;font-size:21px;line-height:1.3;color:#a13b2c}
+.direction__label{display:block;font-size:15px;line-height:1.4;color:#33291e}
+.direction__desc{display:block;margin-top:3px;font-size:12px;line-height:1.65;color:#7f6d57}
+.level{display:flex;flex-wrap:wrap;align-items:center;gap:7px 12px;padding:11px 0;border-bottom:1px solid rgba(35,31,25,.06)}
+.level:last-child{border-bottom:0}
+.level__stars{display:flex;gap:4px;width:40px;flex:0 0 auto}
+.level__star{width:8px;height:8px;border:1px solid rgba(55,44,30,.35);border-radius:50%}
+.level__star.is-on{background:#a13b2c;border-color:#a13b2c}
+.level__name{font-size:14px;color:#352b20}
+.level__desc{flex:1 0 100%;font-size:11.5px;line-height:1.6;color:#86735c;padding-left:52px}
+.spectrum{display:flex;justify-content:space-between;gap:4px;margin-top:16px}
+.spectrum__item{display:flex;flex-direction:column;align-items:center;gap:3px}
+.spectrum__dot{width:18px;height:18px;border-radius:50%;box-shadow:0 0 0 2px rgba(255,255,255,.6)}
+.spectrum__name{margin-top:5px;font-size:11px;color:#6e5b46}
+.spectrum__theme{font-size:10px;color:#9e8a70}
+.guide-note{display:block;margin-top:12px;font-size:11.5px;line-height:1.7;color:#8a775f}
+.rule-box{margin-top:10px;padding:12px 14px;border:1px solid rgba(35,31,25,.08);border-radius:5px;background:rgba(255,250,241,.45)}
+.rule-box p{margin:5px 0;font-size:12px;line-height:1.7;color:#5c4b37}
+.demo-btn{display:inline-block;margin-top:10px;padding:7px 12px;border:1px solid rgba(161,59,44,.4);border-radius:4px;background:none;color:#a13b2c;font-size:11.5px;letter-spacing:1px}
+/* tabbar */
+.tabbar{position:fixed;left:50%;bottom:0;transform:translateX(-50%);z-index:80;width:min(100vw,480px);display:flex;align-items:stretch;padding-bottom:env(safe-area-inset-bottom);border-top:1px solid rgba(35,31,25,.085);background:rgba(247,241,229,.97);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.tabbar button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:58px;border:0;background:none;color:#8a7e6b;font-size:10.5px;letter-spacing:1px}
+.tabbar button.is-active{color:#a13b2c}
+.tabicon{font-family:"Kaiti SC","STKaiti","KaiTi",serif;font-size:18px;line-height:1;color:inherit}
+@media (max-width:370px){.hero-title{font-size:30px}.cf__quote{font-size:26px}.cf{padding-left:20px;padding-right:20px}}
+.toast{position:fixed;left:50%;bottom:88px;z-index:100;padding:10px 16px;border-radius:4px;background:rgba(35,30,22,.88);color:#f7f0e2;font-size:12px;letter-spacing:1px;opacity:0;transform:translate(-50%,8px);pointer-events:none;transition:opacity .25s,transform .25s;white-space:nowrap}
+.toast.is-visible{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <header class="top">
+    <div class="brand">
+      <div class="brand__seal">杏</div>
+      <div>
+        <span class="brand__name">杏坛一签</span>
+        <span class="brand__sub">论语牌 · 彩虹卡</span>
+      </div>
+    </div>
+    <span class="top__date" id="topDate"></span>
+  </header>
+  <main>
+    <section class="panel" id="panel-today">
+      <div class="eyebrow">DAILY ORACLE · 每日一签</div>
+      <div class="greet" id="greet">早安</div>
+      <h1 class="hero-title">先把今天，<em>抽成一句话。</em></h1>
+      <p class="hero-sub">每天一签，抽前选牌池；明日 00:00 可换副牌池再抽。</p>
+      <span class="preview-note">H5 预览版 · 记录只保存在这台设备</span>
+
+      <div id="noDraw">
+        <div class="choose">
+          <span class="choose__label">今天，想抽哪一副？</span>
+          <div class="pools" id="pools">
+            <button class="pool" data-pool="lunyu" type="button">
+              <span class="pool__seal">論</span>
+              <span class="pool__copy"><span class="pool__name">论语牌</span><span class="pool__meta">54 张 · 杏坛旧纸</span></span>
+              <span class="pool__tick" data-tick="lunyu">✓</span>
+            </button>
+            <button class="pool" data-pool="rainbow" type="button">
+              <span class="pool__seal pool__seal--rainbow">彩</span>
+              <span class="pool__copy"><span class="pool__name">彩虹卡</span><span class="pool__meta">49 张 · 七色正念</span></span>
+              <span class="pool__tick" data-tick="rainbow">✓</span>
+            </button>
+          </div>
+        </div>
+        <div class="back-wrap">
+          <div class="backcard" id="backCard">
+            <div class="backcard__ring"></div>
+            <span class="backcard__brand">杏坛</span>
+            <span class="backcard__big">一签</span>
+            <span class="backcard__pool" id="backPool">论 语 牌</span>
+            <div class="backcard__rule"></div>
+            <span class="backcard__hint">一日一抽 · 一念一答</span>
+          </div>
+        </div>
+        <button class="draw-btn" id="drawBtn" type="button">抽今日一签</button>
+        <p class="hint">抽签后今日不可更改；明日 00:00 重置。</p>
+      </div>
+
+      <div id="hasDraw" hidden>
+        <div class="drawn-head"><span>今日已抽</span><span id="drawMeta"></span></div>
+        <div id="cardMount"></div>
+        <div class="countdown">下一签 <b id="countdownTime">--</b> 后可再抽</div>
+        <div class="actions">
+          <button class="action-btn" id="copyBtn" type="button">复制分享文案</button>
+        </div>
+        <p class="hint">今日已锁定，明日 00:00 后可再抽。</p>
+      </div>
+
+      <div class="foot">《论语》原文为公版；彩虹卡 49 张为原创正念文案。H5 记录仅存本地。</div>
+    </section>
+
+    <section class="panel" id="panel-history" hidden>
+      <div class="eyebrow" style="margin-top:0">ARCHIVE · 签册</div>
+      <h1 class="head-title">抽到过的句子</h1>
+      <p class="head-sub">每一张，都是那天的回声。</p>
+      <div id="historyList"></div>
+    </section>
+
+    <section class="panel" id="panel-guide" hidden>
+      <div class="eyebrow" style="margin-top:0">METHOD · 五向三阶</div>
+      <h1 class="head-title">一句话，落在哪个方向？</h1>
+      <p class="head-sub">先看方向——它把话落在哪里；再看劝善的强弱——这句话说得多重。两副牌共用一套抽签引擎。</p>
+      <div id="guideBody"></div>
+    </section>
+  </main>
+
+  <nav class="tabbar" aria-label="主导航">
+    <button type="button" data-tab="today" class="is-active"><span class="tabicon">日</span>今日</button>
+    <button type="button" data-tab="history"><span class="tabicon">册</span>签册</button>
+    <button type="button" data-tab="guide"><span class="tabicon">方</span>方法</button>
+  </nav>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+const DECKS = {"lunyu":[{"id":"ly-kongzi","pool":"lunyu","name":"孔子","role":"至圣先师","quote":"学而时习之，不亦说乎？有朋自远方来，不亦乐乎？","source":"《论语·学而第一》","direction":"in","intensity":2,"affirmation":"我愿意让学习成为快乐，让远方的朋友成为今天的回声。","color":"ink","trace":{"date":"约前522–前501","context":"杏坛讲学，首章总纲","place":"鲁国·杏坛","themes":["学思","君子","师道"]}},{"id":"ly-zengzi","pool":"lunyu","name":"曾子","role":"宗圣 · 德行","quote":"士不可以不弘毅，任重而道远。","source":"《论语·泰伯第八》","direction":"up","intensity":3,"affirmation":"我愿把肩膀借给更远的路；今天只向前一步，也不后退。","color":"ink","trace":{"date":"前479年以后","context":"曾子传授门人","place":"鲁国","themes":["仁","君子","师道"]}},{"id":"ly-yanhui","pool":"lunyu","name":"颜回","role":"复圣 · 德行","quote":"愿无伐善，无施劳。","source":"《论语·公冶长第五》","direction":"in","intensity":2,"affirmation":"我可以不夸耀自己的好，也不把辛苦甩给别人。","color":"ink","trace":{"date":"约前505–前501","context":"颜渊、季路侍，各言其志","place":"鲁国·杏坛","themes":["仁","君子"]}},{"id":"ly-liuxiahui","pool":"lunyu","name":"柳下惠","role":"鲁国贤大夫","quote":"直道而事人，焉往而不三黜？","source":"《论语·微子第十八》","direction":"down","intensity":2,"affirmation":"我守住直道，也允许自己被时代误解。","color":"ink","trace":{"date":"约前7世纪–前6世纪初","context":"为士师，三黜","place":"鲁国","themes":["忠信","君子"]}},{"id":"ly-minziqian","pool":"lunyu","name":"闵子骞","role":"孔门德行","quote":"善为我辞焉！如有复我者，则吾必在汶上矣。","source":"《论语·雍也第六》","direction":"down","intensity":1,"affirmation":"我可以婉拒，不必用委屈换取认可。","color":"ink","trace":{"date":"前501–前497","context":"季氏使为费宰，婉辞不就","place":"鲁国·汶上","themes":["孝悌","忠信"]}},{"id":"ly-youzi","pool":"lunyu","name":"有子","role":"孔门弟子","quote":"礼之用，和为贵。","source":"《论语·学而第一》","direction":"out","intensity":2,"affirmation":"我愿在关系里留一点和气，也留一点分寸。","color":"ink","trace":{"date":"前479年以后","context":"有子论礼","place":"鲁国","themes":["孝悌","礼乐","中庸"]}},{"id":"ly-zengdian","pool":"lunyu","name":"曾点","role":"孔门弟子","quote":"莫春者，春服既成，冠者五六人，童子六七人，浴乎沂，风乎舞雩，咏而归。","source":"《论语·先进第十一》","direction":"down","intensity":1,"affirmation":"我允许自己在春风里停一下，再走进生活。","color":"ink","trace":{"date":"前484–前479","context":"子路、曾皙、冉有、公西华侍坐","place":"鲁国·杏坛","themes":["礼乐","中庸","师道"]}},{"id":"ly-zhonggong","pool":"lunyu","name":"仲弓","role":"孔门十哲 · 德行","quote":"居敬而行简，以临其民，不亦可乎？","source":"《论语·雍也第六》","direction":"act","intensity":2,"affirmation":"我以敬心做事，以简心待人。","color":"ink","trace":{"date":"约前522–前501","context":"仲弓问子桑伯子","place":"鲁国·杏坛","themes":["德政","中庸"]}},{"id":"ly-yuanxian","pool":"lunyu","name":"原宪","role":"孔门弟子","quote":"克、伐、怨、欲不行焉，可以为仁矣？","source":"《论语·宪问第十四》","direction":"in","intensity":2,"affirmation":"我可以在心里放下四把刀：争胜、夸耀、怨怼、贪求。","color":"ink","trace":{"date":"约前522–前501","context":"原宪问仁","place":"鲁国·杏坛","themes":["仁","君子"]}},{"id":"ly-nanrong","pool":"lunyu","name":"南容","role":"孔门弟子","quote":"禹、稷躬稼而有天下。","source":"《论语·宪问第十四》","direction":"act","intensity":2,"affirmation":"我相信踏实耕种的人，比空谈更接近天下。","color":"ink","trace":{"date":"约前522–前501","context":"南宫适问于孔子","place":"鲁国·杏坛","themes":["德政","王道"]}},{"id":"ly-qidiaokai","pool":"lunyu","name":"漆雕开","role":"孔门弟子","quote":"吾斯之未能信。","source":"《论语·公冶长第五》","direction":"in","intensity":1,"affirmation":"我不急着证明自己；我只需诚实地看见“还没准备好”。","color":"ink","trace":{"date":"约前522–前501","context":"孔子使漆雕开仕，对曰未能信","place":"鲁国·杏坛","themes":["学思","君子"]}},{"id":"ly-mengzhifan","pool":"lunyu","name":"孟之反","role":"鲁国大夫","quote":"非敢后也，马不进也。","source":"《论语·雍也第六》","direction":"out","intensity":1,"affirmation":"我可以走在后面，而把功劳留在前面的风里。","color":"ink","trace":{"date":"约前484","context":"败而殿后，策马自谦","place":"鲁国","themes":["君子","忠信"]}},{"id":"ly-simaniu","pool":"lunyu","name":"司马牛","role":"孔门弟子","quote":"人皆有兄弟，我独亡！","source":"《论语·颜渊第十二》","direction":"down","intensity":1,"affirmation":"我不把孤单当成判决；我正被更大的关系托住。","color":"ink","trace":{"date":"前484–前479","context":"司马牛忧无兄弟，子夏相慰","place":"鲁国","themes":["天命","孝悌"]}},{"id":"ly-chenkang","pool":"lunyu","name":"陈亢","role":"孔门弟子","quote":"夫子至于是邦也，必闻其政。","source":"《论语·学而第一》","direction":"up","intensity":1,"affirmation":"我愿意从每一个新地方，学到一点为政的温度。","color":"ink","trace":{"date":"约前522–前501","context":"子禽问于子贡","place":"鲁国","themes":["德政","师道"]}},{"id":"ly-kongli","pool":"lunyu","name":"孔鲤","role":"孔子之子","quote":"未也。","source":"《论语·季氏第十六》","direction":"in","intensity":1,"affirmation":"我在日常的问候里，练习把诗与礼听进心里。","color":"ink","trace":{"date":"约前484–前483","context":"过庭受训，学诗学礼","place":"鲁国·孔子家","themes":["礼乐","学思","孝悌"]}},{"id":"ly-zigong","pool":"lunyu","name":"子贡","role":"孔门十哲 · 言语","quote":"君子之过也，如日月之食焉。过也，人皆见之；更也，人皆仰之。","source":"《论语·子张第十九》","direction":"in","intensity":2,"affirmation":"我不怕被看见过失；我愿意让改正成为我的光。","color":"ink","trace":{"date":"前479年以后","context":"子贡论君子之过","place":"鲁国","themes":["君子","学思"]}},{"id":"ly-zizhang","pool":"lunyu","name":"子张","role":"孔门弟子","quote":"士见危致命，见得思义。","source":"《论语·子张第十九》","direction":"up","intensity":3,"affirmation":"我愿在危险前站得住，在利益前想得起义。","color":"ink","trace":{"date":"前479年以后","context":"子张论士","place":"鲁国","themes":["君子","义利"]}},{"id":"ly-zaiwo","pool":"lunyu","name":"宰我","role":"孔门十哲 · 言语","quote":"三年之丧，期已久矣。","source":"《论语·阳货第十七》","direction":"out","intensity":1,"affirmation":"我愿在习以为常的礼里，重新发现它的重量。","color":"ink","trace":{"date":"约前522–前501","context":"宰我问三年之丧","place":"鲁国·杏坛","themes":["礼乐","孝悌"]}},{"id":"ly-gongxihua","pool":"lunyu","name":"公西华","role":"孔门弟子","quote":"宗庙之事，如会同，端章甫，愿为小相焉。","source":"《论语·先进第十一》","direction":"act","intensity":1,"affirmation":"我愿在小小的位置上，把每一场仪式做完整。","color":"ink","trace":{"date":"前484–前479","context":"侍坐言志，愿为小相","place":"鲁国·杏坛","themes":["礼乐","名分"]}},{"id":"ly-fanchi","pool":"lunyu","name":"樊迟","role":"孔门弟子","quote":"敢问崇德、修慝、辨惑。","source":"《论语·颜渊第十二》","direction":"in","intensity":2,"affirmation":"我愿把德行修在无人看见处，把困惑放在光下。","color":"ink","trace":{"date":"前484–前479","context":"从游舞雩，问崇德、修慝、辨惑","place":"鲁国·舞雩","themes":["学思","仁"]}},{"id":"ly-zifujingbo","pool":"lunyu","name":"子服景伯","role":"鲁国大夫","quote":"夫子固有惑志于公伯寮，吾力犹能肆诸市朝。","source":"《论语·宪问第十四》","direction":"out","intensity":1,"affirmation":"我愿为朋友说一句公道话，但不让怒气替我拿刀。","color":"ink","trace":{"date":"约前484–前479","context":"公伯寮谮子路，子服景伯以告","place":"鲁国","themes":["义利","忠信"]}},{"id":"ly-gongmingjia","pool":"lunyu","name":"公明贾","role":"卫国人","quote":"夫子时然后言，人不厌其言；乐然后笑，人不厌其笑；义然后取，人不厌其取。","source":"《论语·宪问第十四》","direction":"out","intensity":2,"affirmation":"我愿在该说的时候说，在该笑的时候笑，在该取的时候取。","color":"ink","trace":{"date":"约前497–前484","context":"孔子在卫问公叔文子于公明贾","place":"卫国","themes":["中庸","君子"]}},{"id":"ly-taizai","pool":"lunyu","name":"太宰","role":"官名","quote":"夫子圣者与？何其多能也？","source":"《论语·子罕第九》","direction":"up","intensity":1,"affirmation":"我不必样样都会；我愿把每一种才能都用在正处。","color":"ink","trace":{"date":"约前497–前484","context":"太宰问于子贡","place":"列国·不详","themes":["师道","君子"]}},{"id":"ly-weigongshunchao","pool":"lunyu","name":"卫公孙朝","role":"卫国大夫","quote":"仲尼焉学？","source":"《论语·子张第十九》","direction":"up","intensity":1,"affirmation":"我知道我的学问从哪里来，也知道它要往哪里去。","color":"ink","trace":{"date":"前479年以后","context":"卫公孙朝问于子贡：仲尼焉学","place":"卫国","themes":["学思","师道"]}},{"id":"ly-weishengmu","pool":"lunyu","name":"微生亩","role":"鲁国隐者","quote":"丘何为是栖栖者与？无乃为佞乎？","source":"《论语·宪问第十四》","direction":"down","intensity":1,"affirmation":"我听见别人说我忙，也听见自己在忙什么。","color":"ink","trace":{"date":"约前497–前484","context":"微生亩讥孔子栖栖","place":"鲁国","themes":["隐逸","师道"]}},{"id":"ly-jizicheng","pool":"lunyu","name":"棘子成","role":"卫国大夫","quote":"君子质而已矣，何以文为？","source":"《论语·颜渊第十二》","direction":"in","intensity":1,"affirmation":"我不否认质地，也不轻视文采；我愿里外相称。","color":"ink","trace":{"date":"约前497–前484","context":"棘子成与子贡论文质","place":"卫国","themes":["礼乐","君子"]}},{"id":"ly-daxiangdangren","pool":"lunyu","name":"达巷党人","role":"乡党中人","quote":"大哉孔子，博学而无所成名。","source":"《论语·子罕第九》","direction":"up","intensity":1,"affirmation":"我不必被一个头衔定义；我愿被宽广的学习定义。","color":"ink","trace":{"date":"约前522–前501","context":"达巷党人评孔子","place":"鲁国·达巷","themes":["师道","君子"]}},{"id":"ly-yifengren","pool":"lunyu","name":"仪封人","role":"卫国仪邑边吏","quote":"天将以夫子为木铎。","source":"《论语·八佾第三》","direction":"up","intensity":2,"affirmation":"我相信这个时代仍听得见木铎；我愿做那声回响。","color":"ink","trace":{"date":"约前497–前484","context":"仪封人请见孔子，出而预言","place":"卫国·仪邑","themes":["天命","师道"]}},{"id":"ly-ziyou","pool":"lunyu","name":"子游","role":"孔门十哲 · 文学","quote":"事君数，斯辱矣；朋友数，斯疏矣。","source":"《论语·里仁第四》","direction":"out","intensity":3,"affirmation":"我愿在亲近中保持分寸，在劝告中留有余地。","color":"ink","trace":{"date":"前479年以后","context":"子游论事君交友","place":"鲁国","themes":["礼乐","忠信"]}},{"id":"ly-zhougong","pool":"lunyu","name":"周公","role":"周初摄政","quote":"无求备于一人。","source":"《论语·微子第十八》","direction":"act","intensity":2,"affirmation":"我不要求别人完美，我先看见完整的他。","color":"ink","trace":{"date":"约前11世纪","context":"周公谓鲁公","place":"西周·鲁国初封","themes":["德政","王道","礼乐"]}},{"id":"ly-shun","pool":"lunyu","name":"舜","role":"上古圣王","quote":"允执其中。","source":"《论语·尧曰第二十》","direction":"in","intensity":2,"affirmation":"我把心放回中间，不偏不倚地接住这一刻。","color":"ink","trace":{"date":"传说时代","context":"尧命舜，舜以命禹","place":"上古","themes":["王道","中庸"]}},{"id":"ly-yao","pool":"lunyu","name":"尧","role":"上古圣王","quote":"天之历数在尔躬，允执其中。","source":"《论语·尧曰第二十》","direction":"up","intensity":2,"affirmation":"我知道责任正落在我肩上；我愿对得起它。","color":"ink","trace":{"date":"传说时代","context":"尧命舜","place":"上古","themes":["天命","王道"]}},{"id":"ly-tang","pool":"lunyu","name":"汤","role":"商朝开国君主","quote":"朕躬有罪，无以万方；万方有罪，罪在朕躬。","source":"《论语·尧曰第二十》","direction":"down","intensity":2,"affirmation":"我愿先认自己的那一份过错，再把过错交还责任。","color":"ink","trace":{"date":"约前17世纪","context":"汤祷于天","place":"商","themes":["天命","德政"]}},{"id":"ly-wuwang","pool":"lunyu","name":"武王","role":"周朝开国君主","quote":"虽有周亲，不如仁人。","source":"《论语·尧曰第二十》","direction":"act","intensity":2,"affirmation":"我愿把人放在亲族之前，把仁放在权力之前。","color":"ink","trace":{"date":"约前11世纪","context":"武王伐商之后","place":"周","themes":["德政","王道"]}},{"id":"ly-zixia","pool":"lunyu","name":"子夏","role":"孔门十哲 · 文学","quote":"仕而优则学，学而优则仕。","source":"《论语·子张第十九》","direction":"act","intensity":2,"affirmation":"我愿把学习和做事互相喂养，不让它们分开。","color":"ink","trace":{"date":"前479年以后","context":"子夏论仕学","place":"鲁国/西河（传）","themes":["学思","德政"]}},{"id":"ly-jiedao","pool":"lunyu","name":"楚狂接舆","role":"楚国隐者","quote":"往者不可谏，来者犹可追。","source":"《论语·微子第十八》","direction":"down","intensity":1,"affirmation":"我放下已经不可挽回的，也接住还来得及的。","color":"ink","trace":{"date":"约前497–前484","context":"接舆歌而过孔子","place":"楚国","themes":["隐逸","天命"]}},{"id":"ly-hekui","pool":"lunyu","name":"荷蒉者","role":"卫国隐者","quote":"莫己知也，斯已而已矣。深则厉，浅则揭。","source":"《论语·宪问第十四》","direction":"down","intensity":1,"affirmation":"我不急着让人知道我；我愿先知道自己。","color":"ink","trace":{"date":"约前497–前484","context":"闻孔子击磬于卫","place":"卫国","themes":["隐逸","天命"]}},{"id":"ly-changju","pool":"lunyu","name":"长沮","role":"隐者","quote":"是知津矣。","source":"《论语·微子第十八》","direction":"down","intensity":1,"affirmation":"我允许自己先停一停，问一问要往哪里去。","color":"ink","trace":{"date":"约前497–前484","context":"子路问津","place":"陈蔡之间","themes":["隐逸","师道"]}},{"id":"ly-jiemi","pool":"lunyu","name":"桀溺","role":"隐者","quote":"滔滔者，天下皆是也，而谁以易之？","source":"《论语·微子第十八》","direction":"down","intensity":1,"affirmation":"我知道世界很大，但我只负责身边这一瓢水。","color":"ink","trace":{"date":"约前497–前484","context":"桀溺讽子路从避世之士","place":"陈蔡之间","themes":["隐逸","德政"]}},{"id":"ly-hezhangren","pool":"lunyu","name":"荷蓧丈人","role":"隐者","quote":"四体不勤，五谷不分，孰为夫子？","source":"《论语·微子第十八》","direction":"down","intensity":1,"affirmation":"我愿先弯下腰，再谈道理。","color":"ink","trace":{"date":"约前497–前484","context":"子路遇丈人，以杖荷蓧","place":"陈蔡之间","themes":["隐逸","师道"]}},{"id":"ly-chenmen","pool":"lunyu","name":"晨门","role":"石门守门人","quote":"是知其不可而为之者与？","source":"《论语·宪问第十四》","direction":"down","intensity":1,"affirmation":"我知道有些事未必成功，但我仍可以认真去做。","color":"ink","trace":{"date":"约前497–前484","context":"子路宿于石门，晨门问其所自","place":"卫国·石门","themes":["隐逸","师道"]}},{"id":"ly-zilu","pool":"lunyu","name":"子路","role":"孔门十哲 · 政事","quote":"愿车马衣轻裘，与朋友共，敝之而无憾。","source":"《论语·公冶长第五》","direction":"out","intensity":2,"affirmation":"我愿把车马与轻裘，变成朋友之间的共享。","color":"ink","trace":{"date":"约前505–前501","context":"颜渊、季路侍，各言其志","place":"鲁国·杏坛","themes":["义利","忠信"]}},{"id":"ly-ranqiu","pool":"lunyu","name":"冉求","role":"孔门十哲 · 政事","quote":"非不说子之道，力不足也。","source":"《论语·雍也第六》","direction":"act","intensity":1,"affirmation":"我不怪路太长；我愿意找到自己缺的那一点力。","color":"ink","trace":{"date":"前484–前479","context":"冉求曰力不足","place":"鲁国","themes":["学思","德政"]}},{"id":"ly-zhouren","pool":"lunyu","name":"周任","role":"古史官","quote":"陈力就列，不能者止。","source":"《论语·季氏第十六》","direction":"act","intensity":2,"affirmation":"我愿在自己的位置上尽责，不在其位时不占着它。","color":"ink","trace":{"date":"前6世纪以前","context":"孔子引周任之言以论仕","place":"鲁国（引语）","themes":["德政","名分"]}},{"id":"ly-jikangzi","pool":"lunyu","name":"季康子","role":"鲁国正卿","quote":"使民敬忠以劝，如之何？","source":"《论语·为政第二》","direction":"act","intensity":1,"affirmation":"我愿用敬与忠，换来人与人之间更暖的秩序。","color":"ink","trace":{"date":"前484–前479","context":"季康子问使民敬忠以劝","place":"鲁国","themes":["德政","忠信"]}},{"id":"ly-aigong","pool":"lunyu","name":"哀公","role":"鲁国国君","quote":"何为则民服？","source":"《论语·为政第二》","direction":"act","intensity":1,"affirmation":"我愿先问怎样让人心服，而不是怎样让人低头。","color":"ink","trace":{"date":"前484–前479","context":"哀公问何为则民服","place":"鲁国","themes":["德政","名分"]}},{"id":"ly-dinggong","pool":"lunyu","name":"定公","role":"鲁国国君","quote":"一言而可以兴邦，有诸？","source":"《论语·子路第十三》","direction":"act","intensity":1,"affirmation":"我知道一句话可以兴邦，也可以伤邦；我愿慎重开口。","color":"ink","trace":{"date":"前501–前497","context":"定公问一言而可以兴邦","place":"鲁国·曲阜","themes":["德政","名分"]}},{"id":"ly-qijinggong","pool":"lunyu","name":"齐景公","role":"齐国国君","quote":"信如君不君，臣不臣，父不父，子不子，虽有粟，吾得而食诸？","source":"《论语·颜渊第十二》","direction":"out","intensity":2,"affirmation":"我愿先把自己站正，再要求别人各安其位。","color":"ink","trace":{"date":"约前517–前515","context":"齐景公问政于孔子","place":"齐国·临淄","themes":["名分","德政"]}},{"id":"ly-mengwubo","pool":"lunyu","name":"孟武伯","role":"鲁国大夫","quote":"子路仁乎？","source":"《论语·公冶长第五》","direction":"out","intensity":1,"affirmation":"我不急着给一个人下定义；我愿看见他的全部可能。","color":"ink","trace":{"date":"约前522–前501","context":"孟武伯问子路仁乎","place":"鲁国","themes":["仁","师道"]}},{"id":"ly-wangsunjia","pool":"lunyu","name":"王孙贾","role":"卫国大夫","quote":"与其媚于奥，宁媚于灶，何谓也？","source":"《论语·八佾第三》","direction":"act","intensity":1,"affirmation":"我不把命运寄托在讨好谁上；我愿走更宽的路。","color":"ink","trace":{"date":"约前497–前484","context":"王孙贾问奥灶之喻","place":"卫国","themes":["天命","礼乐"]}},{"id":"ly-yanghuo","pool":"lunyu","name":"阳货","role":"鲁国权臣","quote":"日月逝矣，岁不我与。","source":"《论语·阳货第十七》","direction":"act","intensity":3,"affirmation":"我听见时间在走；我愿今天就把该做的事往前推一步。","color":"ink","trace":{"date":"约前505–前502","context":"阳货欲见孔子，遇诸涂","place":"鲁国","themes":["名分","天命"]}},{"id":"ly-shusunwushu","pool":"lunyu","name":"叔孙武叔","role":"鲁国大夫","quote":"子贡贤于仲尼。","source":"《论语·子张第十九》","direction":"out","intensity":1,"affirmation":"我不靠贬低别人的高度，来抬高自己。","color":"ink","trace":{"date":"前479年以后","context":"叔孙武叔语大夫于朝","place":"鲁国·朝","themes":["师道","君子"]}},{"id":"ly-chensibai","pool":"lunyu","name":"陈司败","role":"陈国大夫","quote":"吾闻君子不党，君子亦党乎？","source":"《论语·述而第七》","direction":"in","intensity":1,"affirmation":"我可以在礼里保持诚实，也承认自己仍会偏私。","color":"ink","trace":{"date":"约前497–前484","context":"陈司败问昭公知礼乎","place":"陈国","themes":["礼乐","君子"]}},{"id":"ly-yegong","pool":"lunyu","name":"叶公","role":"楚国叶县尹","quote":"吾党有直躬者，其父攘羊，而子证之。","source":"《论语·子路第十三》","direction":"out","intensity":1,"affirmation":"我愿在亲情与公义之间，认真寻找那条不伤人的直。","color":"ink","trace":{"date":"约前489–前484","context":"叶公语孔子直躬","place":"楚国·叶邑","themes":["孝悌","礼乐"]}}],"rainbow":[{"id":"rb-01","pool":"rainbow","name":"赤 · 身","quote":"先回到呼吸，那里有此刻。","source":"彩虹卡","direction":"down","intensity":1,"affirmation":"我把注意力带回身体；此刻的我，已经足够。","color":"red","colorName":"赤","colorTheme":"身","colorHex":"#C75B4A"},{"id":"rb-02","pool":"rainbow","name":"赤 · 身","quote":"你不需要立刻变好，只需要诚实地在这里。","source":"彩虹卡","direction":"down","intensity":1,"affirmation":"我允许自己以现在的样子被看见。","color":"red","colorName":"赤","colorTheme":"身","colorHex":"#C75B4A"},{"id":"rb-03","pool":"rainbow","name":"赤 · 身","quote":"身体不会说谎，它只是在提醒你慢一点。","source":"彩虹卡","direction":"down","intensity":2,"affirmation":"我听见身体的提醒，并愿意照顾它。","color":"red","colorName":"赤","colorTheme":"身","colorHex":"#C75B4A"},{"id":"rb-04","pool":"rainbow","name":"赤 · 身","quote":"站稳，再走。","source":"彩虹卡","direction":"act","intensity":2,"affirmation":"我先稳住脚下的地，再把第一步迈出去。","color":"red","colorName":"赤","colorTheme":"身","colorHex":"#C75B4A"},{"id":"rb-05","pool":"rainbow","name":"赤 · 身","quote":"疲惫不是失败，是生命在要求睡眠。","source":"彩虹卡","direction":"down","intensity":1,"affirmation":"我允许自己休息，休息也是今日的功课。","color":"red","colorName":"赤","colorTheme":"身","colorHex":"#C75B4A"},{"id":"rb-06","pool":"rainbow","name":"赤 · 身","quote":"你不是你的念头，你是那个看见念头的人。","source":"彩虹卡","direction":"in","intensity":2,"affirmation":"我在念头之外，留出一寸安静。","color":"red","colorName":"赤","colorTheme":"身","colorHex":"#C75B4A"},{"id":"rb-07","pool":"rainbow","name":"赤 · 身","quote":"活着，就是此刻还能够呼吸。","source":"彩虹卡","direction":"down","intensity":3,"affirmation":"我选择在这一口气里，重新开始。","color":"red","colorName":"赤","colorTheme":"身","colorHex":"#C75B4A"},{"id":"rb-08","pool":"rainbow","name":"橙 · 情","quote":"情绪来了，不必马上赶它走。","source":"彩虹卡","direction":"in","intensity":1,"affirmation":"我愿意陪情绪坐一会儿，不急着赶走它。","color":"orange","colorName":"橙","colorTheme":"情","colorHex":"#D58A4A"},{"id":"rb-09","pool":"rainbow","name":"橙 · 情","quote":"愤怒底下，常常藏着一个未被听见的需要。","source":"彩虹卡","direction":"in","intensity":2,"affirmation":"我先听见愤怒后面的那个需要。","color":"orange","colorName":"橙","colorTheme":"情","colorHex":"#D58A4A"},{"id":"rb-10","pool":"rainbow","name":"橙 · 情","quote":"你可以害怕，同时仍然向前。","source":"彩虹卡","direction":"up","intensity":2,"affirmation":"我允许害怕同行，也仍然迈出一步。","color":"orange","colorName":"橙","colorTheme":"情","colorHex":"#D58A4A"},{"id":"rb-11","pool":"rainbow","name":"橙 · 情","quote":"嫉妒是心在说：我也想要。","source":"彩虹卡","direction":"in","intensity":1,"affirmation":"我听见嫉妒在指路，而不是让它替我作主。","color":"orange","colorName":"橙","colorTheme":"情","colorHex":"#D58A4A"},{"id":"rb-12","pool":"rainbow","name":"橙 · 情","quote":"哭出来，不是软弱，是让水找到河道。","source":"彩虹卡","direction":"down","intensity":1,"affirmation":"我让眼泪流过，也让自己重新透气。","color":"orange","colorName":"橙","colorTheme":"情","colorHex":"#D58A4A"},{"id":"rb-13","pool":"rainbow","name":"橙 · 情","quote":"不要让一阵情绪，替你做一生的决定。","source":"彩虹卡","direction":"in","intensity":3,"affirmation":"我把重要决定，留给风暴过后的自己。","color":"orange","colorName":"橙","colorTheme":"情","colorHex":"#D58A4A"},{"id":"rb-14","pool":"rainbow","name":"橙 · 情","quote":"感受会过去；你可以在它经过时陪着自己。","source":"彩虹卡","direction":"down","intensity":2,"affirmation":"我知道感受会流动，我选择温柔地经过它。","color":"orange","colorName":"橙","colorTheme":"情","colorHex":"#D58A4A"},{"id":"rb-15","pool":"rainbow","name":"黄 · 志","quote":"你比你以为的更有力量。","source":"彩虹卡","direction":"up","intensity":2,"affirmation":"我身上有我尚未用完的力量，我愿意用它。","color":"yellow","colorName":"黄","colorTheme":"志","colorHex":"#D3B04C"},{"id":"rb-16","pool":"rainbow","name":"黄 · 志","quote":"把大目标切小到下一步。","source":"彩虹卡","direction":"act","intensity":2,"affirmation":"我只看下一步，并且把它走稳。","color":"yellow","colorName":"黄","colorTheme":"志","colorHex":"#D3B04C"},{"id":"rb-17","pool":"rainbow","name":"黄 · 志","quote":"不必等状态好才开始。","source":"彩虹卡","direction":"act","intensity":3,"affirmation":"我先开始，状态会在路上跟上来。","color":"yellow","colorName":"黄","colorTheme":"志","colorHex":"#D3B04C"},{"id":"rb-18","pool":"rainbow","name":"黄 · 志","quote":"你现在的位置，正是你练习边界的课堂。","source":"彩虹卡","direction":"out","intensity":2,"affirmation":"我把今天需要说的边界，练习说出一次。","color":"yellow","colorName":"黄","colorTheme":"志","colorHex":"#D3B04C"},{"id":"rb-19","pool":"rainbow","name":"黄 · 志","quote":"你可以说“不”，而不必解释很多。","source":"彩虹卡","direction":"out","intensity":3,"affirmation":"我说“不”时，不需要用很多理由换取许可。","color":"yellow","colorName":"黄","colorTheme":"志","colorHex":"#D3B04C"},{"id":"rb-20","pool":"rainbow","name":"黄 · 志","quote":"先做一点点，勇气会长出来。","source":"彩虹卡","direction":"act","intensity":2,"affirmation":"我用一点行动，换来下一点勇气。","color":"yellow","colorName":"黄","colorTheme":"志","colorHex":"#D3B04C"},{"id":"rb-21","pool":"rainbow","name":"黄 · 志","quote":"把光留给自己，也照向别人。","source":"彩虹卡","direction":"up","intensity":1,"affirmation":"我愿意在今天，既照顾自己，也照亮一个人。","color":"yellow","colorName":"黄","colorTheme":"志","colorHex":"#D3B04C"},{"id":"rb-22","pool":"rainbow","name":"绿 · 心","quote":"爱不是把对方变成你，而是看见他本来的样子。","source":"彩虹卡","direction":"out","intensity":2,"affirmation":"我愿意看见对方本来的样子，而不是我的期待。","color":"green","colorName":"绿","colorTheme":"心","colorHex":"#6E9A6B"},{"id":"rb-23","pool":"rainbow","name":"绿 · 心","quote":"你可以温柔，同时保持边界。","source":"彩虹卡","direction":"out","intensity":3,"affirmation":"我温柔地靠近，也清楚地说出边界。","color":"green","colorName":"绿","colorTheme":"心","colorHex":"#6E9A6B"},{"id":"rb-24","pool":"rainbow","name":"绿 · 心","quote":"先照顾好自己，才有余力照顾别人。","source":"彩虹卡","direction":"down","intensity":2,"affirmation":"我先把自己的杯子添满，再递给别人。","color":"green","colorName":"绿","colorTheme":"心","colorHex":"#6E9A6B"},{"id":"rb-25","pool":"rainbow","name":"绿 · 心","quote":"不是所有人都要走进你的心里，也不是所有人都要离开。","source":"彩虹卡","direction":"out","intensity":1,"affirmation":"我允许关系有它自己的距离与节奏。","color":"green","colorName":"绿","colorTheme":"心","colorHex":"#6E9A6B"},{"id":"rb-26","pool":"rainbow","name":"绿 · 心","quote":"允许别人不按你的期待生活。","source":"彩虹卡","direction":"out","intensity":2,"affirmation":"我松开我的期待，让另一个人走他的路。","color":"green","colorName":"绿","colorTheme":"心","colorHex":"#6E9A6B"},{"id":"rb-27","pool":"rainbow","name":"绿 · 心","quote":"你值得被爱，不必先证明什么。","source":"彩虹卡","direction":"in","intensity":2,"affirmation":"我不再为被爱准备证据。","color":"green","colorName":"绿","colorTheme":"心","colorHex":"#6E9A6B"},{"id":"rb-28","pool":"rainbow","name":"绿 · 心","quote":"把“对不起”和“谢谢你”说清楚，关系会呼吸。","source":"彩虹卡","direction":"out","intensity":1,"affirmation":"我愿把该说的对不起和谢谢你，认真说出口。","color":"green","colorName":"绿","colorTheme":"心","colorHex":"#6E9A6B"},{"id":"rb-29","pool":"rainbow","name":"蓝 · 言","quote":"说真话，但不必说重话。","source":"彩虹卡","direction":"out","intensity":3,"affirmation":"我说真实的话，也选择不伤人的方式。","color":"blue","colorName":"蓝","colorTheme":"言","colorHex":"#5C86A6"},{"id":"rb-30","pool":"rainbow","name":"蓝 · 言","quote":"先听完，再回答。","source":"彩虹卡","direction":"out","intensity":2,"affirmation":"我把嘴巴慢一点，把耳朵打开一点。","color":"blue","colorName":"蓝","colorTheme":"言","colorHex":"#5C86A6"},{"id":"rb-31","pool":"rainbow","name":"蓝 · 言","quote":"你不必把所有的感受都解释给对方。","source":"彩虹卡","direction":"out","intensity":1,"affirmation":"我允许自己保留一部分感受，不必全部交出。","color":"blue","colorName":"蓝","colorTheme":"言","colorHex":"#5C86A6"},{"id":"rb-32","pool":"rainbow","name":"蓝 · 言","quote":"不会拒绝，就很容易失掉自己。","source":"彩虹卡","direction":"out","intensity":3,"affirmation":"我愿把拒绝说清楚，把我自己留下来。","color":"blue","colorName":"蓝","colorTheme":"言","colorHex":"#5C86A6"},{"id":"rb-33","pool":"rainbow","name":"蓝 · 言","quote":"沉默也可以是回答。","source":"彩虹卡","direction":"down","intensity":1,"affirmation":"我不急着填满沉默，让它替我说话。","color":"blue","colorName":"蓝","colorTheme":"言","colorHex":"#5C86A6"},{"id":"rb-34","pool":"rainbow","name":"蓝 · 言","quote":"把需要说出来，比等别人猜更温柔。","source":"彩虹卡","direction":"out","intensity":2,"affirmation":"我愿意把需要说清楚，而不是让人猜。","color":"blue","colorName":"蓝","colorTheme":"言","colorHex":"#5C86A6"},{"id":"rb-35","pool":"rainbow","name":"蓝 · 言","quote":"你说话的方式，就是你与世界相处的方式。","source":"彩虹卡","direction":"out","intensity":2,"affirmation":"我留意自己说话的方式，也留意它带出的世界。","color":"blue","colorName":"蓝","colorTheme":"言","colorHex":"#5C86A6"},{"id":"rb-36","pool":"rainbow","name":"靛 · 觉","quote":"留意此刻，不用急着给它命名。","source":"彩虹卡","direction":"in","intensity":1,"affirmation":"我允许此刻先发生，不急着解释它。","color":"indigo","colorName":"靛","colorTheme":"觉","colorHex":"#5E639C"},{"id":"rb-37","pool":"rainbow","name":"靛 · 觉","quote":"你的直觉值得被听见，也值得被检验。","source":"彩虹卡","direction":"in","intensity":2,"affirmation":"我听一听直觉，也用清醒去检验它。","color":"indigo","colorName":"靛","colorTheme":"觉","colorHex":"#5E639C"},{"id":"rb-38","pool":"rainbow","name":"靛 · 觉","quote":"你看见的，不一定是全部。","source":"彩虹卡","direction":"in","intensity":2,"affirmation":"我对自己看见的版本，保留一点余地。","color":"indigo","colorName":"靛","colorTheme":"觉","colorHex":"#5E639C"},{"id":"rb-39","pool":"rainbow","name":"靛 · 觉","quote":"在反应之前，先停三次呼吸。","source":"彩虹卡","direction":"in","intensity":3,"affirmation":"我先呼吸三次，再决定要不要回应。","color":"indigo","colorName":"靛","colorTheme":"觉","colorHex":"#5E639C"},{"id":"rb-40","pool":"rainbow","name":"靛 · 觉","quote":"把所有问题都放下十分钟，答案会自己浮上来。","source":"彩虹卡","direction":"in","intensity":1,"affirmation":"我给问题十分钟的空白，也给自己一个听见答案的机会。","color":"indigo","colorName":"靛","colorTheme":"觉","colorHex":"#5E639C"},{"id":"rb-41","pool":"rainbow","name":"靛 · 觉","quote":"你不需要成为一个更好的人，才能开始。","source":"彩虹卡","direction":"in","intensity":2,"affirmation":"我从现在的自己开始，而不是从完美的自己开始。","color":"indigo","colorName":"靛","colorTheme":"觉","colorHex":"#5E639C"},{"id":"rb-42","pool":"rainbow","name":"靛 · 觉","quote":"观察，不评判，然后再选择。","source":"彩虹卡","direction":"in","intensity":2,"affirmation":"我先看见，再判断；先允许，再选择。","color":"indigo","colorName":"靛","colorTheme":"觉","colorHex":"#5E639C"},{"id":"rb-43","pool":"rainbow","name":"紫 · 意","quote":"你可以信任，生命正在把你带向该去的地方。","source":"彩虹卡","direction":"up","intensity":1,"affirmation":"我愿意在不知道终点时，仍然相信下一步。","color":"violet","colorName":"紫","colorTheme":"意","colorHex":"#9270A2"},{"id":"rb-44","pool":"rainbow","name":"紫 · 意","quote":"允许自己不知道，允许生活还有下一页。","source":"彩虹卡","direction":"down","intensity":1,"affirmation":"我不急着知道全部，我允许下一页还没有展开。","color":"violet","colorName":"紫","colorTheme":"意","colorHex":"#9270A2"},{"id":"rb-45","pool":"rainbow","name":"紫 · 意","quote":"意义不是想出来的，是走出来的。","source":"彩虹卡","direction":"act","intensity":2,"affirmation":"我不再只等一个答案；我先走出一步。","color":"violet","colorName":"紫","colorTheme":"意","colorHex":"#9270A2"},{"id":"rb-46","pool":"rainbow","name":"紫 · 意","quote":"你所经历的一切，正在教你如何成为一个更宽的人。","source":"彩虹卡","direction":"up","intensity":1,"affirmation":"我愿意把今天的经历，收进更大的自己。","color":"violet","colorName":"紫","colorTheme":"意","colorHex":"#9270A2"},{"id":"rb-47","pool":"rainbow","name":"紫 · 意","quote":"不必证明意义，先好好过今天。","source":"彩虹卡","direction":"down","intensity":2,"affirmation":"今天不必证明什么，我只需认真过它。","color":"violet","colorName":"紫","colorTheme":"意","colorHex":"#9270A2"},{"id":"rb-48","pool":"rainbow","name":"紫 · 意","quote":"把目光从“不够”移开，看见已经拥有的。","source":"彩虹卡","direction":"down","intensity":1,"affirmation":"我停一停，看见自己已经拥有的光。","color":"violet","colorName":"紫","colorTheme":"意","colorHex":"#9270A2"},{"id":"rb-49","pool":"rainbow","name":"紫 · 意","quote":"愿你在不确定里，仍然愿意相信。","source":"彩虹卡","direction":"up","intensity":2,"affirmation":"我愿意在不确定里，保留一点温柔的相信。","color":"violet","colorName":"紫","colorTheme":"意","colorHex":"#9270A2"}]};
+const META = {
+  pools: {
+    lunyu: { name: '论语牌', count: 54, subtitle: '五十四句，来自杏坛', note: '旧纸 · 墨色 · 朱红' },
+    rainbow: { name: '彩虹卡', count: 49, subtitle: '四十九张，七色正念', note: '七色 · 正念 · 赋能' }
+  },
+  directions: {
+    in: { label: '向内 · 观心', arrow: '↘', desc: '把目光收回，看见自己的念头与呼吸。' },
+    up: { label: '向上 · 立志', arrow: '↑', desc: '把今天立成一个更高的自己。' },
+    out: { label: '向外 · 待人', arrow: '↗', desc: '把善意放进与人的关系里。' },
+    act: { label: '向前 · 力行', arrow: '→', desc: '把道理走成一步行动。' },
+    down: { label: '向下 · 安顿', arrow: '↓', desc: '把心放稳，接住此刻。' }
+  },
+  intensities: {
+    1: { label: '一阶 · 微劝', short: '微劝', desc: '像一滴水，轻轻提醒。' },
+    2: { label: '二阶 · 正劝', short: '正劝', desc: '把话说清楚，正正地劝。' },
+    3: { label: '三阶 · 强劝', short: '强劝', desc: '不绕弯子，一句当头。' }
+  },
+  colors: {
+    ink: { name: '墨', theme: '论语', hex: '#2E2820' },
+    red: { name: '赤', theme: '身', hex: '#C75B4A' },
+    orange: { name: '橙', theme: '情', hex: '#D58A4A' },
+    yellow: { name: '黄', theme: '志', hex: '#D3B04C' },
+    green: { name: '绿', theme: '心', hex: '#6E9A6B' },
+    blue: { name: '蓝', theme: '言', hex: '#5C86A6' },
+    indigo: { name: '靛', theme: '觉', hex: '#5E639C' },
+    violet: { name: '紫', theme: '意', hex: '#9270A2' }
+  }
+};
+const STORE_KEY = 'xingtan.draws.v2';
+const POOL_KEY = 'xingtan.pool.v2';
+const TZ = 8 * 60 * 60 * 1000;
+const $ = (s, root = document) => root.querySelector(s);
+const $$ = (s, root = document) => Array.from(root.querySelectorAll(s));
+const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const pad = (n) => String(n).padStart(2, '0');
+function dayKey(now = new Date()) {
+  return new Date(now.getTime() + TZ).toISOString().slice(0, 10);
+}
+function nextReset(now = new Date()) {
+  const shifted = new Date(now.getTime() + TZ);
+  const midnight = Date.UTC(shifted.getUTCFullYear(), shifted.getUTCMonth(), shifted.getUTCDate() + 1);
+  return midnight - TZ;
+}
+function formatDay(key) {
+  const [y, m, d] = key.split('-').map(Number);
+  const wd = '日一二三四五六'[new Date(Date.UTC(y, m - 1, d)).getUTCDay()];
+  return `${m} 月 ${d} 日 · 周${wd}`;
+}
+function greeting() {
+  const h = new Date().getHours();
+  if (h < 5) return '夜深了';
+  if (h < 11) return '早安';
+  if (h < 14) return '午安';
+  if (h < 18) return '下午好';
+  return '晚上好';
+}
+function countdownText(ms) {
+  const total = Math.max(0, Math.ceil(ms / 1000));
+  return `${pad(Math.floor(total / 3600))}:${pad(Math.floor((total % 3600) / 60))}:${pad(total % 60)}`;
+}
+function loadRecords() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(STORE_KEY) || '{}');
+    return raw && typeof raw === 'object' ? raw : {};
+  } catch (e) { return {}; }
+}
+function saveRecords() {
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(records)); } catch (e) {}
+}
+function displayName(card) {
+  return card.pool === 'rainbow' ? [card.colorName || META.colors[card.color]?.name, card.colorTheme || META.colors[card.color]?.theme].filter(Boolean).join(' · ') : card.name;
+}
+function cardHTML(card) {
+  const dir = META.directions[card.direction] || {};
+  const inten = META.intensities[card.intensity] || {};
+  const color = META.colors[card.color] || {};
+  const trace = card.trace || {};
+  const traceLine = [trace.date, trace.place].filter(Boolean).join(' · ');
+  const dots = card.pool === 'rainbow' ? ['red', 'orange', 'yellow', 'green', 'blue', 'indigo', 'violet'].map((c) => `<span class="cf__dot cf__dot--${c}${card.color === c ? ' is-current' : ''}"></span>`).join('') : '';
+  return `<div class="cf cf--${card.pool} cf--${card.color}">
+    <div class="cf__halo"></div>
+    <div class="cf__top">
+      <div class="cf__seal">${card.pool === 'rainbow' ? '彩' : '論'}</div>
+      <div class="cf__meta"><span class="cf__pool">${esc(META.pools[card.pool]?.name || '')}</span><span class="cf__name">${esc(displayName(card))}</span></div>
+      <div class="cf__strength"><div class="cf__stars"><span class="cf__star ${card.intensity >= 1 ? 'is-on' : ''}"></span><span class="cf__star ${card.intensity >= 2 ? 'is-on' : ''}"></span><span class="cf__star ${card.intensity >= 3 ? 'is-on' : ''}"></span></div><span class="cf__level">${esc(inten.short || '')}</span></div>
+    </div>
+    <div class="cf__direction"><span class="cf__arrow">${esc(dir.arrow || '')}</span><span>${esc(dir.label || '')}</span></div>
+    <p class="cf__quote">${esc(card.quote)}</p>
+    <div class="cf__attrib"><span class="cf__source">${esc(card.source || '')}</span>${traceLine ? `<span class="cf__trace">${esc(traceLine)}</span>` : ''}</div>
+    <div class="cf__rule"></div>
+    <span class="cf__aff-label">信念赋能</span>
+    <p class="cf__aff">${esc(card.affirmation || '')}</p>
+    <div class="cf__bottom"><span class="cf__motto">${card.pool === 'rainbow' ? '七色正念，一日一签' : '学而时习，仁以为己任'}</span>${dots ? `<div class="cf__spectrum">${dots}</div>` : ''}</div>
+  </div>`;
+}
+let records = loadRecords();
+let currentPool = localStorage.getItem(POOL_KEY) || 'lunyu';
+let currentDay = dayKey();
+let toastTimer;
+function setTodayMeta() {
+  $('#topDate').textContent = formatDay(currentDay);
+  $('#greet').textContent = greeting();
+}
+function renderPools() {
+  $$('#pools .pool').forEach((el) => {
+    const active = el.dataset.pool === currentPool;
+    el.classList.toggle('is-active', active);
+    const tick = $('[data-tick]', el);
+    if (tick) tick.hidden = !active;
+  });
+  const back = $('#backCard');
+  back.className = 'backcard' + (currentPool === 'rainbow' ? ' backcard--rainbow' : '');
+  $('#backPool').textContent = currentPool === 'lunyu' ? '论 语 牌' : '彩 虹 卡';
+}
+function renderToday() {
+  currentDay = dayKey();
+  setTodayMeta();
+  const rec = records[currentDay];
+  const noDraw = $('#noDraw');
+  const hasDraw = $('#hasDraw');
+  if (rec) {
+    noDraw.hidden = true;
+    hasDraw.hidden = false;
+    $('#cardMount').innerHTML = cardHTML(rec.card);
+    const dir = META.directions[rec.card.direction] || {};
+    const inten = META.intensities[rec.card.intensity] || {};
+    $('#drawMeta').textContent = `${META.pools[rec.pool]?.name || ''} · ${inten.label || ''} · ${dir.label || ''}`;
+    updateCountdown();
+  } else {
+    hasDraw.hidden = true;
+    noDraw.hidden = false;
+    $('#drawBtn').disabled = false;
+    $('#drawBtn').textContent = '抽今日一签';
+    renderPools();
+  }
+}
+function updateCountdown() {
+  const el = $('#countdownTime');
+  if (!el) return;
+  const left = nextReset() - Date.now();
+  el.textContent = countdownText(left);
+  if (left <= 0) {
+    currentDay = dayKey();
+  }
+}
+function draw() {
+  if (records[currentDay]) return;
+  const btn = $('#drawBtn');
+  if (btn.disabled) return;
+  btn.disabled = true;
+  btn.textContent = '正在请签…';
+  setTimeout(() => {
+    const deck = DECKS[currentPool];
+    const card = deck[Math.floor(Math.random() * deck.length)];
+    records[currentDay] = { pool: currentPool, card, dateKey: currentDay, drawnAt: Date.now() };
+    saveRecords();
+    try { localStorage.setItem(POOL_KEY, currentPool); } catch (e) {}
+    renderToday();
+    toast('今日一签已落定');
+  }, 650);
+}
+function renderHistory() {
+  const keys = Object.keys(records).sort((a, b) => (a < b ? 1 : a > b ? -1 : 0));
+  const host = $('#historyList');
+  if (!keys.length) {
+    host.innerHTML = '<div class="empty-state"><strong>第一签，留给今天</strong><p>每天抽一句，旧签会在这里慢慢长成一册。</p></div>';
+    return;
+  }
+  host.innerHTML = `<div class="count">共 ${keys.length} 签</div>` + keys.map((key) => {
+    const rec = records[key];
+    const dir = META.directions[rec.card.direction] || {};
+    const inten = META.intensities[rec.card.intensity] || {};
+    const trace = rec.card.trace || {};
+    const traceLine = [trace.date, trace.place].filter(Boolean).join(' · ');
+    return `<details class="record">
+      <summary>
+        <div class="record__head"><span class="record__date">${esc(formatDay(key))}</span><span class="record__pool ${rec.pool}">${esc(META.pools[rec.pool]?.name || '')}</span></div>
+        <span class="record__quote">${esc(rec.card.quote)}</span>
+        <div class="record__meta"><span>${esc(dir.label || '')}</span><span>${esc(inten.label || '')}</span></div>
+        <div class="record__toggle">展开 ↓</div>
+      </summary>
+      <div class="record__more">
+        <span class="record__aff">${esc(rec.card.affirmation)}</span>
+        <div class="record__source-row"><span>${esc(rec.card.source)}</span>${traceLine ? `<span>${esc(traceLine)}</span>` : ''}</div>
+      </div>
+    </details>`;
+  }).join('');
+}
+function renderGuide() {
+  const host = $('#guideBody');
+  const pools = Object.entries(META.pools).map(([id, p]) => `<div class="guide-pool"><b>${esc(p.name)}</b><small>${p.count} 张</small><p>${esc(p.subtitle)}<br>${esc(p.note)}</p></div>`).join('');
+  const directions = Object.values(META.directions).map((d) => `<div class="direction"><span class="direction__arrow">${esc(d.arrow)}</span><div><span class="direction__label">${esc(d.label)}</span><span class="direction__desc">${esc(d.desc)}</span></div></div>`).join('');
+  const levels = Object.values(META.intensities).map((l, i) => `<div class="level"><div class="level__stars">${[0, 1, 2].map((n) => `<span class="level__star ${i >= n ? 'is-on' : ''}"></span>`).join('')}</div><span class="level__name">${esc(l.label)}</span><span class="level__desc">${esc(l.desc)}</span></div>`).join('');
+  const colors = Object.entries(META.colors).filter(([key]) => key !== 'ink').map(([key, c]) => `<div class="spectrum__item"><span class="spectrum__dot" style="background:${c.hex}"></span><span class="spectrum__name">${esc(c.name)}</span><span class="spectrum__theme">${esc(c.theme)}</span></div>`).join('');
+  host.innerHTML = `
+    <div class="guide-block"><span class="guide-label">两副牌</span><div class="guide-pools">${pools}</div></div>
+    <div class="guide-block"><span class="guide-label">五个方向</span><div class="directions">${directions}</div></div>
+    <div class="guide-block"><span class="guide-label">三阶劝善</span><div>${levels}</div></div>
+    <div class="guide-block"><span class="guide-label">彩虹七色</span><div class="spectrum">${colors}</div><span class="guide-note">赤·身、橙·情、黄·志、绿·心、蓝·言、靛·觉、紫·意。每色七张，共四十九张。</span></div>
+    <div class="guide-block"><span class="guide-label">每日规则</span><div class="rule-box"><p>每天 00:00（北京时间）重置，一天只能抽一张。</p><p>抽前选定牌池；次日可换另一副牌池再抽。</p><p>H5 预览版记录只保存在这台设备；小程序正式版使用微信云开发。</p></div></div>
+    <div class="guide-block"><span class="guide-label">内容说明</span><div class="rule-box"><p>《论语》五十四句为公版原文，出处已逐条标注。</p><p>彩虹卡四十九张为原创；玩法结构参考正念彩虹牌，未复制其牌文。</p></div></div>`;
+}
+function switchTab(name) {
+  $$('.tabbar button').forEach((b) => b.classList.toggle('is-active', b.dataset.tab === name));
+  $$('.panel').forEach((p) => { p.hidden = p.id !== 'panel-' + name; });
+  if (name === 'history') renderHistory();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+function toast(msg) {
+  const el = $('#toast');
+  el.textContent = msg;
+  el.classList.add('is-visible');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('is-visible'), 2200);
+}
+function copyText(text) {
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(text).then(() => toast('分享文案已复制，可以发给吉星')).catch(() => fallbackCopy(text));
+  } else {
+    fallbackCopy(text);
+  }
+}
+function fallbackCopy(text) {
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.style.position = 'fixed'; ta.style.opacity = '0'; ta.style.top = '-1000px';
+  document.body.appendChild(ta); ta.select();
+  try { document.execCommand('copy'); toast('分享文案已复制，可以发给吉星'); } catch (e) { toast('复制失败，请手动选择文字'); }
+  ta.remove();
+}
+function shareText() {
+  const rec = records[currentDay];
+  if (!rec) return '';
+  const c = rec.card;
+  const pool = META.pools[rec.pool]?.name || '';
+  const dir = META.directions[c.direction]?.label || '';
+  const inten = META.intensities[c.intensity]?.label || '';
+  const trace = c.trace && (c.trace.date || c.trace.place) ? `（${[c.trace.date, c.trace.place].filter(Boolean).join(' · ')}）` : '';
+  return `我今早抽到「杏坛一签 · ${pool}」：\n「${c.quote}」——${c.source}${trace}\n${dir} · ${inten}\n信念赋能：${c.affirmation}`;
+}
+$('#pools').addEventListener('click', (e) => {
+  const el = e.target.closest('.pool');
+  if (!el || records[currentDay]) return;
+  currentPool = el.dataset.pool;
+  try { localStorage.setItem(POOL_KEY, currentPool); } catch (err) {}
+  renderPools();
+});
+$('#drawBtn').addEventListener('click', draw);
+$('#copyBtn').addEventListener('click', () => { const t = shareText(); if (t) copyText(t); });
+$$('.tabbar button').forEach((b) => b.addEventListener('click', () => switchTab(b.dataset.tab)));
+setTodayMeta();
+renderToday();
+renderHistory();
+renderGuide();
+setInterval(() => {
+  const nowKey = dayKey();
+  if (nowKey !== currentDay) {
+    currentDay = nowKey;
+    renderToday();
+    renderHistory();
+  } else if (records[currentDay]) {
+    updateCountdown();
+  }
+  setTodayMeta();
+}, 1000);
+</script>
+</body>
+</html>
