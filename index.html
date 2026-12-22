@@ -62,6 +62,8 @@ main{position:relative;z-index:1;padding:0 24px}
 .action-btn--ghost{border-color:rgba(35,31,25,.16);color:#89775f;font-size:11px}
 .countdown{display:flex;align-items:baseline;justify-content:center;gap:8px;margin-top:18px;font-size:12px;letter-spacing:1px;color:#8d7a62}
 .countdown b{font-family:"Times New Roman",serif;font-size:19px;font-weight:400;letter-spacing:1.5px;color:#3f3324;line-height:1}
+.foot-link{display:block;margin-top:7px;color:#a13b2c;text-decoration:none}
+.foot-link:hover{text-decoration:underline}
 .foot{margin-top:38px;padding:16px 0 30px;border-top:1px solid rgba(35,31,25,.07);text-align:center;font-size:10.5px;line-height:1.7;color:#a08f77}
 .head-title{margin:37px 0 0;font-size:33px;line-height:1.25;font-weight:400;color:#261e16}
 .head-sub{margin:12px 0 0;font-size:13px;line-height:1.8;color:#81725e}
@@ -187,7 +189,7 @@ main{position:relative;z-index:1;padding:0 24px}
         <p class="hint">今日已锁定，明日 00:00 后可再抽。</p>
       </div>
 
-      <div class="foot">《论语》原文为公版；Q版人物牌由你提供。方向、劝善阶与信念赋能为本版编辑标注。H5 记录仅存本地。</div>
+      <div class="foot">《论语》原文为公版；Q版人物牌由你提供。方向、劝善阶与信念赋能为本版编辑标注。H5 记录仅存本地。<a class="foot-link" href="lunyu20/">另有一版：论语牌卡 · 二十问 →</a></div>
     </section>
 
     <section class="panel" id="panel-deck" hidden>
@@ -353,7 +355,7 @@ function renderGuide() {
     <div class="guide-block"><span class="guide-label">三阶劝善</span><div>${levels}</div></div>
     <div class="guide-block"><span class="guide-label">每日规则</span><div class="rule-box"><p>每天 00:00（北京时间）重置，一天只抽一张。</p><p>H5 预览版记录只保存在这台设备；小程序版使用微信云开发。</p><p>这是独立的 Q版五十二牌版，旧的 54 张论语牌 + 49 张彩虹卡版仍在另一文件里。</p></div></div>
     <div class="guide-block"><span class="guide-label">四张原图留白已补</span><div class="rule-box"><p>本版在你提供的 4 张留白原图上补了问句（原图仍保留在来源文件夹，另存一份补句版）：</p>${filled}<p>除这 4 张外，其余 48 张的问句与出处沿用原图。方向、劝善阶与信念赋能为编辑标注。</p></div></div>
-    <div class="guide-block"><span class="guide-label">本地预览</span><div class="rule-box"><p>本文件是 H5 预览版，不需要联网；一天只能抽一张，抽后锁定到次日 00:00。</p><p>H5 的每日状态保存在浏览器本地；清理浏览器数据会重置。要在微信里跨设备锁定每日状态，需要使用小程序工程的微信云开发。</p></div></div>`;
+    <div class="guide-block"><span class="guide-label">本地预览</span><div class="rule-box"><p>本文件是 H5 预览版，不需要联网；一天只能抽一张，抽后锁定到次日 00:00。</p><p>H5 的每日状态保存在浏览器本地；清理浏览器数据会重置。要在微信里跨设备锁定每日状态，需要使用小程序工程的微信云开发。</p><p>另有二十问仪式版：<a href="lunyu20/">论语牌卡 · 二十问</a>。</p></div></div>`;
 }
 function switchTab(name) {
   $$('.tabbar button').forEach((b) => b.classList.toggle('is-active', b.dataset.tab === name));

@@ -1,0 +1,678 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>孔子杏坛问道 · 论语牌卡二十问</title>
+<style>
+:root{
+  --paper:#f4ecdd; --paper-deep:#eadfca; --card:#fbf5e7; --ink:#271f17;
+  --muted:#8a7860; --faint:#a4937b; --red:#9f3d2d; --red-deep:#7f2c21;
+  --line:rgba(39,31,23,.12); --dark:#2c241b;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#e6dcc9;color:var(--ink);font-family:"Songti SC","STSong","Noto Serif CJK SC",serif;-webkit-font-smoothing:antialiased}
+button,textarea{font:inherit}
+button{cursor:pointer}
+button:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+a{color:var(--red);text-decoration:none}
+.app{position:relative;width:min(100%,480px);min-height:100vh;margin:0 auto;overflow-x:hidden;background:var(--paper);padding-bottom:90px}
+.app::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(680px 480px at 90% -3%,rgba(255,252,244,.98),rgba(255,252,244,0) 66%),radial-gradient(600px 500px at -5% 28%,rgba(255,248,233,.75),rgba(255,248,233,0) 70%)}
+@media (min-width:620px){body{background:#e2d6c2;padding:22px 0}.app{min-height:calc(100vh - 44px);border-radius:26px;box-shadow:0 30px 80px rgba(55,40,20,.18);overflow:hidden}}
+.top{position:relative;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:25px 24px 0}
+.brand{display:flex;align-items:center;gap:11px;min-width:0;color:var(--ink);text-decoration:none}
+.brand__seal{width:35px;height:35px;flex:0 0 auto;display:grid;place-items:center;border:1.5px solid var(--red);border-radius:3px;color:var(--red);font-family:"Kaiti SC","STKaiti","KaiTi",serif;font-size:20px;line-height:1;transform:rotate(-4deg)}
+.brand__name{display:block;font-size:20px;line-height:1.15;letter-spacing:1.5px;white-space:nowrap}
+.brand__sub{display:block;margin-top:3px;font-size:10.5px;line-height:1.2;letter-spacing:1.2px;color:var(--faint)}
+.top__date{font-size:12px;letter-spacing:1px;color:var(--muted);text-align:right;white-space:nowrap}
+main{position:relative;z-index:2;padding:0 24px}
+.today{animation:fade-in .35s ease both}
+@keyframes fade-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.eyebrow{display:flex;align-items:center;gap:10px;margin-top:34px;font-size:11px;letter-spacing:2px;color:var(--muted)}
+.eyebrow::before{content:"";width:20px;height:1px;background:var(--red);opacity:.7}
+.ritual-title{margin:10px 0 0;font-size:31px;line-height:1.4;letter-spacing:1px;font-weight:400}
+.ritual-title em{font-style:normal;color:var(--red)}
+.ritual-copy{margin:13px 0 0;font-size:13px;line-height:1.85;color:var(--muted)}
+.primary{display:block;width:100%;min-height:52px;padding:0 18px;border:0;border-radius:5px;background:var(--red);color:#fff7e9;font-size:16px;letter-spacing:2px;line-height:1.3}
+.primary:hover{background:var(--red-deep)}
+.primary:disabled{opacity:.55;cursor:default}
+.primary--quiet{background:rgba(255,250,240,.5);border:1px solid var(--line);color:var(--ink)}
+.primary--quiet:hover{background:rgba(255,250,240,.85)}
+.link-btn{display:inline-block;margin:12px auto 0;padding:0;border:0;background:none;color:var(--muted);font-size:12px;line-height:1.5;text-decoration:underline;text-underline-offset:3px}
+.link-btn:hover{color:var(--red)}
+.minor-links{text-align:center}
+.progress{display:grid;grid-template-columns:repeat(7,1fr);align-items:start;gap:4px;position:relative;margin-top:26px;padding-top:6px}
+.progress::before{content:"";position:absolute;left:7%;right:7%;top:16px;height:1px;background:var(--line)}
+.progress__step{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:10px;letter-spacing:1px;color:var(--faint)}
+.progress__dot{width:21px;height:21px;display:grid;place-items:center;border:1px solid rgba(39,31,23,.2);border-radius:50%;background:var(--paper);color:var(--faint);font-family:"Kaiti SC","STKaiti","KaiTi",serif;font-size:11px;line-height:1}
+.progress__step.is-done .progress__dot{background:rgba(159,61,45,.12);border-color:rgba(159,61,45,.35);color:var(--red)}
+.progress__step.is-active .progress__dot{background:var(--red);border-color:var(--red);color:#fff7e9}
+.progress__step.is-active{color:var(--red)}
+.breath-stage{display:flex;flex-direction:column;align-items:center;margin:36px 0 24px}
+.breath-orb{position:relative;width:min(62vw,250px);aspect-ratio:1;display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle at 38% 30%,rgba(255,252,243,.98),rgba(232,213,184,.92) 56%,rgba(194,164,125,.55) 100%);box-shadow:0 24px 60px rgba(99,68,35,.16),inset 0 0 0 1px rgba(255,250,238,.5);transition:transform .7s ease}
+.breath-orb::before,.breath-orb::after{content:"";position:absolute;border-radius:50%;border:1px solid rgba(159,61,45,.2)}
+.breath-orb::before{inset:-18px}
+.breath-orb::after{inset:-38px;border-color:rgba(159,61,45,.1)}
+.breath-orb.is-breathing{animation:breathe 12s cubic-bezier(.37,0,.2,1) infinite}
+@keyframes breathe{0%{transform:scale(.9)}33%{transform:scale(1.08)}50%{transform:scale(1.08)}100%{transform:scale(.9)}}
+.breath-text{font-family:"Kaiti SC","STKaiti","KaiTi",serif;font-size:32px;letter-spacing:3px;color:#4a3825}
+.breath-round{position:absolute;bottom:27%;font-size:11px;letter-spacing:2px;color:rgba(81,63,43,.65)}
+.breath-guide{margin-top:27px;font-size:12px;letter-spacing:1px;color:var(--muted)}
+.intent-box{margin-top:25px;padding:18px;border:1px solid var(--line);border-radius:8px;background:rgba(255,250,241,.4)}
+.intent-box label{display:block;font-size:11px;letter-spacing:2px;color:var(--muted)}
+textarea{width:100%;resize:vertical;border:1px solid var(--line);border-radius:5px;background:rgba(255,252,245,.7);color:var(--ink);font-size:15px;line-height:1.75;padding:11px 12px}
+textarea::placeholder{color:#b0a08b}
+.intent-box textarea{min-height:112px;margin-top:10px;border:0;padding:6px 0;background:none;font-family:"Kaiti SC","STKaiti","KaiTi",serif;font-size:21px;line-height:1.6}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:15px}
+.chip{border:1px solid rgba(39,31,23,.16);border-radius:20px;background:rgba(255,250,240,.55);color:#6e5c46;font-size:11.5px;line-height:1.4;padding:8px 12px}
+.chip:hover,.chip.is-picked{border-color:rgba(159,61,45,.4);color:var(--red);background:rgba(255,246,232,.85)}
+.help{margin:14px 0 0;font-size:11.5px;line-height:1.7;color:var(--faint)}
+.ritual-center{display:flex;flex-direction:column;align-items:center;text-align:center}
+.ritual-center .eyebrow{justify-content:center}
+.ritual-center .ritual-copy{max-width:340px}
+.ritual-actions{width:100%;margin-top:24px}
+.ritual-actions .primary{width:100%}
+.ritual-actions .link-btn{display:block;margin-left:auto;margin-right:auto}
+.shuffle-stage{width:100%;margin:18px 0 4px}
+.choose-row{width:100%;display:flex;align-items:flex-end;justify-content:center;gap:11px;padding:20px 0 0}
+.pick{position:relative;flex:0 0 auto;width:29%;max-width:126px;aspect-ratio:5/7;padding:0;border:0;background:none;perspective:900px;text-align:left}
+.pick:nth-child(1){transform:rotate(-6deg) translateY(7px)}
+.pick:nth-child(2){transform:rotate(1deg) translateY(0)}
+.pick:nth-child(3){transform:rotate(7deg) translateY(9px)}
+.pick:hover,.pick:focus-visible{transform:translateY(-6px) rotate(0);z-index:2}
+.pick .wen-back{width:100%;height:100%}
+.pick-row.is-shuffling .pick:nth-child(1){animation:shuffle-a .48s ease-in-out 2}
+.pick-row.is-shuffling .pick:nth-child(2){animation:shuffle-b .48s ease-in-out 2}
+.pick-row.is-shuffling .pick:nth-child(3){animation:shuffle-c .48s ease-in-out 2}
+@keyframes shuffle-a{0%,100%{transform:rotate(-6deg) translateY(7px)}50%{transform:translate(-22px,-17px) rotate(-13deg)}}
+@keyframes shuffle-b{0%,100%{transform:rotate(1deg)}50%{transform:translate(8px,-28px) rotate(9deg)}}
+@keyframes shuffle-c{0%,100%{transform:rotate(7deg) translateY(9px)}50%{transform:translate(24px,-12px) rotate(15deg)}}
+.flip-wrap{width:100%;display:flex;flex-direction:column;align-items:center;margin-top:26px}
+.flip{width:min(100%,346px);aspect-ratio:5/7;perspective:1400px}
+.flip__inner{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .95s cubic-bezier(.2,.75,.2,1)}
+.flip.is-flipped .flip__inner{transform:rotateY(180deg)}
+.flip__face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.flip__face--front{transform:rotateY(180deg)}
+.flip .wen-card,.flip .wen-back{width:100%;height:100%;aspect-ratio:auto}
+.ritual-actions--reveal{display:flex;flex-direction:column;align-items:center;gap:10px}
+.ritual-actions--reveal .primary{max-width:346px}
+.card-label{margin:13px 0 0;font-size:11px;letter-spacing:1px;color:var(--faint)}
+.wen-card{position:relative;display:flex;flex-direction:column;overflow:hidden;width:100%;aspect-ratio:5/7;padding:31px 28px 27px;border:1px solid rgba(149,112,71,.25);border-radius:15px;background:radial-gradient(circle at 20% 12%,rgba(255,253,246,.95),rgba(251,244,231,.96) 50%,rgba(240,226,204,.98));box-shadow:0 25px 60px rgba(66,48,28,.17),0 5px 13px rgba(66,48,28,.08);color:var(--ink)}
+.wen-card::before{content:"";position:absolute;right:-22%;bottom:-31%;width:102%;aspect-ratio:1;border:1px solid rgba(87,67,43,.13);border-radius:50%;box-shadow:0 0 0 25px rgba(87,67,43,.028),0 0 0 52px rgba(87,67,43,.016);pointer-events:none}
+.wen-card::after{content:"";position:absolute;left:0;right:0;bottom:0;height:38%;background:linear-gradient(to top,rgba(170,137,95,.09),rgba(170,137,95,0));pointer-events:none}
+.wen-card__head{position:relative;z-index:2;display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.wen-card__num{font-family:"Times New Roman",serif;font-size:13px;letter-spacing:1px;color:#9a8569}
+.wen-card__theme{max-width:64%;padding-right:45px;text-align:right;font-size:11px;letter-spacing:1.8px;color:#9a8569}
+.wen-card__seal{position:absolute;right:23px;top:25px;z-index:2;width:42px;height:42px;display:grid;place-items:center;border:1.5px solid rgba(159,61,45,.85);border-radius:2px;color:var(--red);font-family:"Kaiti SC","STKaiti","KaiTi",serif;font-size:24px;line-height:1;transform:rotate(4deg);background:rgba(255,248,236,.5)}
+.wen-card__quote{position:relative;z-index:2;margin:auto 0;word-break:keep-all;overflow-wrap:break-word;font-family:"Kaiti SC","STKaiti","KaiTi","Noto Serif CJK SC",serif;font-size:clamp(24px,6.4vw,31px);line-height:1.75;letter-spacing:1px;text-align:center;color:#2d2318}
+.wen-card.is-m .wen-card__quote{font-size:clamp(21px,5.7vw,27px)}
+.wen-card.is-l .wen-card__quote{font-size:clamp(18px,4.9vw,23px)}
+.wen-card.is-xl .wen-card__quote{font-size:clamp(16px,4.25vw,20px);line-height:1.85}
+.wen-card__source{position:relative;z-index:2;text-align:center;font-family:"Songti SC","STSong","Noto Serif CJK SC",serif;font-size:clamp(11px,3.1vw,14px);letter-spacing:1px;color:#7f6a52}
+.wen-card.is-xl .wen-card__source{font-size:clamp(10px,2.8vw,12px)}
+.wen-card__rule{position:relative;z-index:2;width:32px;height:1px;margin:8px auto 0;background:rgba(159,61,45,.35)}
+.wen-back{position:relative;width:100%;height:100%;overflow:hidden;border-radius:15px;background:radial-gradient(circle at 57% 30%,#3a2e21,#2a2118 66%,#211a13);box-shadow:0 22px 55px rgba(41,29,15,.28),0 5px 12px rgba(41,29,15,.15);color:#f4e7d2}
+.wen-back::before{content:"";position:absolute;left:50%;top:47%;width:78%;aspect-ratio:1;transform:translate(-50%,-50%);border:1px solid rgba(244,231,210,.24);border-radius:50%;box-shadow:0 0 0 22px rgba(244,231,210,.035),0 0 0 46px rgba(244,231,210,.02)}
+.wen-back::after{content:"";position:absolute;left:14%;right:14%;bottom:23%;height:1px;background:rgba(244,231,210,.28);box-shadow:0 5px 0 rgba(244,231,210,.1)}
+.wen-back__brand{position:absolute;left:15px;top:17px;font-size:9px;letter-spacing:2.5px;color:rgba(244,231,210,.65)}
+.wen-back__big{position:absolute;left:50%;top:45%;transform:translate(-50%,-50%);font-family:"Kaiti SC","STKaiti","KaiTi",serif;font-size:62px;line-height:1;color:rgba(249,239,222,.93)}
+.wen-back__sub{position:absolute;left:0;right:0;top:63%;text-align:center;font-size:9px;letter-spacing:3px;color:rgba(244,231,210,.65)}
+.wen-back__hint{position:absolute;left:0;right:0;bottom:13%;text-align:center;font-size:8px;letter-spacing:1.5px;color:rgba(244,231,210,.52)}
+.wen-back--large .wen-back__brand{left:27px;top:29px;font-size:12px;letter-spacing:3px}
+.wen-back--large .wen-back__big{font-size:94px}
+.wen-back--large .wen-back__sub{top:64%;font-size:13px;letter-spacing:4px}
+.wen-back--large .wen-back__hint{bottom:12%;font-size:10px}
+.wen-back--small .wen-back__brand{font-size:6.5px;letter-spacing:1px;left:9px;top:10px}
+.wen-back--small .wen-back__big{font-size:37px}
+.wen-back--small .wen-back__sub{top:61%;font-size:6px;letter-spacing:1.5px}
+.wen-back--small .wen-back__hint{font-size:5.5px;letter-spacing:.4px}
+.wen-back--small::before{box-shadow:0 0 0 8px rgba(244,231,210,.035),0 0 0 16px rgba(244,231,210,.02)}
+.reading-head{margin-top:23px}
+.reading-quote{position:relative;word-break:keep-all;overflow-wrap:break-word;padding:20px 18px 18px;border:1px solid var(--line);border-radius:9px;background:rgba(255,250,240,.62);text-align:center;font-family:"Kaiti SC","STKaiti","KaiTi",serif;font-size:clamp(22px,5.6vw,28px);line-height:1.75;color:#2f251a}
+.reading-quote::before{content:"读";position:absolute;left:11px;top:10px;width:24px;height:24px;display:grid;place-items:center;border:1px solid rgba(159,61,45,.38);border-radius:50%;font-family:"Songti SC","STSong",serif;font-size:10px;color:var(--red)}
+.reading-source{margin-top:9px;text-align:center;font-size:11.5px;letter-spacing:1px;color:var(--faint)}
+.reading-question{display:flex;flex-wrap:wrap;gap:6px 10px;margin-top:15px;font-size:11.5px;line-height:1.6;color:#7d6a54}
+.reading-question b{font-weight:400;color:var(--red)}
+.read-steps{display:flex;gap:0;margin-top:24px;border-bottom:1px solid var(--line)}
+.read-step{flex:1;padding:0 0 9px;border-bottom:2px solid transparent;text-align:center;font-size:13px;letter-spacing:2px;color:var(--faint)}
+.read-step.is-current{border-color:var(--red);color:var(--red)}
+.read-step.is-done{color:#8d7059}
+.read-body{margin-top:22px}
+.read-label{display:block;font-size:11px;letter-spacing:2px;color:var(--red)}
+.read-title{margin:8px 0 0;font-size:23px;line-height:1.5;font-weight:400;letter-spacing:.5px}
+.read-copy{margin:11px 0 0;font-size:13px;line-height:1.85;color:var(--muted)}
+.read-prompt{margin:19px 0 0;font-size:12px;line-height:1.65;color:#7c6a54}
+.read-body textarea{min-height:92px;margin-top:10px;font-family:"Kaiti SC","STKaiti","KaiTi",serif;font-size:19px;line-height:1.65}
+.insight-box,.affirmation-box{margin-top:24px;padding:18px 18px 17px;border-radius:7px;background:rgba(255,250,240,.55);border:1px solid var(--line)}
+.insight-box span,.affirmation-box span{display:block;font-size:10px;letter-spacing:2px;color:var(--muted)}
+.insight-box p{margin:8px 0 0;font-size:14px;line-height:1.9;color:#493a29}
+.affirmation-box{border-color:rgba(159,61,45,.2);background:rgba(255,246,233,.67)}
+.affirmation-box p{margin:8px 0 0;font-family:"Kaiti SC","STKaiti","KaiTi",serif;font-size:23px;line-height:1.7;color:#6e2f25}
+.action-line{margin:15px 0 0;padding-left:13px;border-left:2px solid rgba(159,61,45,.35);font-size:12.5px;line-height:1.75;color:#755f46}
+.read-actions{display:flex;align-items:center;gap:10px;margin-top:25px}
+.read-actions .primary{flex:1}
+.read-actions .link-btn{margin:0;flex:0 0 auto;font-size:12px}
+.read-actions--single{justify-content:flex-end}
+.read-actions--single .primary{flex:0 1 100%}
+.saved-wrap{display:flex;flex-direction:column;align-items:center;text-align:center}
+.saved-wrap .eyebrow{justify-content:center}
+.saved-wrap .ritual-title{font-size:26px}
+.saved-card{width:min(78vw,306px);margin-top:25px}
+.saved-card .wen-card{box-shadow:0 24px 55px rgba(66,48,28,.19)}
+.saved-question{width:100%;margin-top:19px;padding:12px 15px;border-left:2px solid rgba(159,61,45,.33);background:rgba(255,250,240,.35);text-align:left;font-size:12px;line-height:1.75;color:#79664f}
+.saved-question b{display:block;margin-bottom:4px;font-weight:400;color:var(--red);font-size:10.5px;letter-spacing:1.5px}
+.saved-notes{width:100%;margin-top:24px;text-align:left}
+.saved-note{padding:12px 0;border-top:1px solid var(--line)}
+.saved-note:last-child{border-bottom:1px solid var(--line)}
+.saved-note b{display:block;font-size:10px;font-weight:400;letter-spacing:2px;color:var(--red)}
+.saved-note span{display:block;margin-top:6px;font-size:14px;line-height:1.7;color:#534130;white-space:pre-wrap;overflow-wrap:anywhere}
+.saved-actions{display:flex;gap:9px;width:100%;margin-top:23px}
+.saved-actions .primary{flex:1}
+.countdown{display:flex;align-items:baseline;justify-content:center;gap:7px;margin-top:18px;font-size:11.5px;letter-spacing:1px;color:var(--faint)}
+.countdown b{font-family:"Times New Roman",serif;font-size:19px;font-weight:400;color:#4c3b28;letter-spacing:1px}
+.foot{margin-top:35px;padding:16px 0 29px;border-top:1px solid var(--line);text-align:center;font-size:10.5px;line-height:1.8;color:var(--faint)}
+.foot a{color:var(--red)}
+.foot-link{display:block;margin-top:7px;color:var(--red);text-decoration:none}
+.foot-link:hover{text-decoration:underline}
+.album-head h1,.guide-head h1{margin:36px 0 0;font-size:32px;line-height:1.3;font-weight:400}
+.album-head p,.guide-head p{margin:12px 0 0;font-size:13px;line-height:1.8;color:var(--muted)}
+.album-list{margin-top:16px}
+.album-item{display:block;width:100%;padding:16px 0;border:0;border-bottom:1px solid var(--line);background:none;text-align:left;color:var(--ink)}
+.album-item:hover .album-item__quote{color:var(--red)}
+.album-item__top{display:flex;justify-content:space-between;gap:10px;font-size:10.5px;letter-spacing:1px;color:var(--faint)}
+.album-item__top em{font-style:normal;color:var(--red)}
+.album-item__quote{display:block;word-break:keep-all;overflow-wrap:break-word;margin-top:8px;font-family:"Kaiti SC","STKaiti","KaiTi",serif;font-size:22px;line-height:1.55;color:#352a1e;transition:color .2s}
+.album-item__source{display:block;margin-top:6px;font-size:11px;letter-spacing:.5px;color:var(--faint)}
+.album-item__question{display:block;margin-top:7px;font-size:11.5px;line-height:1.6;color:#8c7a62;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.empty{margin-top:30px;padding:42px 18px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);text-align:center}
+.empty strong{display:block;font-size:24px;font-weight:400;color:#33281d}
+.empty p{margin:10px 0 0;font-size:13px;line-height:1.8;color:var(--muted)}
+.guide-block{margin-top:29px;padding-top:16px;border-top:1px solid var(--line)}
+.guide-block__title{display:block;margin-bottom:9px;font-size:11px;letter-spacing:2px;color:var(--red)}
+.guide-block p{margin:6px 0;font-size:13px;line-height:1.85;color:#5b4a38}
+.guide-block ul{margin:7px 0 0;padding-left:19px}
+.guide-block li{margin:4px 0;font-size:12.5px;line-height:1.75;color:#5b4a38}
+.guide-list{margin-top:12px;border-top:1px solid var(--line)}
+.guide-item{display:flex;align-items:baseline;gap:11px;padding:10px 0;border-bottom:1px solid rgba(39,31,23,.07)}
+.guide-item__num{flex:0 0 23px;font-family:"Times New Roman",serif;font-size:11px;color:var(--faint)}
+.guide-item__quote{flex:1;font-family:"Kaiti SC","STKaiti","KaiTi",serif;font-size:15px;line-height:1.6;color:#493a29}
+.guide-item__title{flex:0 0 auto;font-size:10px;letter-spacing:1px;color:var(--faint)}
+.guide-link{display:inline-block;margin-top:9px;font-size:12px;line-height:1.7}
+.tabbar{position:fixed;left:50%;bottom:0;transform:translateX(-50%);z-index:80;width:min(100vw,480px);display:flex;padding-bottom:env(safe-area-inset-bottom);border-top:1px solid rgba(39,31,23,.085);background:rgba(247,241,229,.97);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.tabbar button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:58px;border:0;background:none;color:#8b7c67;font-size:10.5px;letter-spacing:.5px}
+.tabbar button.is-active{color:var(--red)}
+.tabicon{font-family:"Kaiti SC","STKaiti","KaiTi",serif;font-size:18px;line-height:1}
+.toast{position:fixed;left:50%;bottom:86px;z-index:110;padding:10px 15px;border-radius:4px;background:rgba(35,30,22,.88);color:#f7f0e2;font-size:12px;letter-spacing:1px;opacity:0;transform:translate(-50%,8px);pointer-events:none;transition:opacity .25s,transform .25s;white-space:nowrap}
+.toast.is-visible{opacity:1;transform:translate(-50%,0)}
+.modal{position:fixed;inset:0;z-index:120;display:flex;align-items:center;justify-content:center;padding:22px;background:rgba(27,22,15,.72);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.modal__panel{position:relative;width:min(100%,420px);max-height:calc(100vh - 44px);overflow:auto;padding:20px 19px 19px;border-radius:13px;background:#f6eee0;box-shadow:0 30px 80px rgba(0,0,0,.35)}
+.modal__close{position:absolute;right:10px;top:10px;z-index:2;width:33px;height:33px;border:1px solid rgba(39,31,23,.2);border-radius:50%;background:rgba(250,244,232,.82);color:#4b3d2c;font-size:21px;line-height:1}
+.modal__date{font-size:10.5px;letter-spacing:1.5px;color:var(--red)}
+.modal__quote{word-break:keep-all;overflow-wrap:break-word;margin:13px 0 0;font-family:"Kaiti SC","STKaiti","KaiTi",serif;font-size:25px;line-height:1.7;color:#2e2418}
+.modal__source{margin-top:6px;font-size:11.5px;color:var(--faint)}
+.modal__question{margin-top:14px;padding:10px 12px;border-left:2px solid rgba(159,61,45,.33);background:rgba(255,250,240,.5);font-size:12px;line-height:1.7;color:#715d46}
+.modal__block{margin-top:17px;padding-top:14px;border-top:1px solid var(--line)}
+.modal__label{display:block;font-size:10px;letter-spacing:2px;color:var(--red)}
+.modal__text{margin:7px 0 0;font-size:13.5px;line-height:1.8;color:#4f3e2e;white-space:pre-wrap;overflow-wrap:anywhere}
+.modal__affirmation{margin:7px 0 0;font-family:"Kaiti SC","STKaiti","KaiTi",serif;font-size:20px;line-height:1.7;color:#6e2f25}
+@media (max-width:360px){main{padding:0 19px}.top{padding-left:19px;padding-right:19px}.ritual-title{font-size:27px}.brand__name{font-size:18px}.progress__step{font-size:9px}.choose-row{gap:8px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <a class="brand" href="../" aria-label="回到 Q版52牌">
+      <span class="brand__seal">問</span>
+      <span>
+        <span class="brand__name">孔子杏坛问道</span>
+        <span class="brand__sub">论语牌卡 · 二十问</span>
+      </span>
+    </a>
+    <span class="top__date" id="topDate"></span>
+  </header>
+  <main>
+    <section id="todayPanel" class="today"></section>
+    <section id="albumPanel" hidden></section>
+    <section id="guidePanel" hidden></section>
+  </main>
+  <nav class="tabbar" aria-label="主导航">
+    <button type="button" data-tab="today" class="is-active"><span class="tabicon">日</span>今日</button>
+    <button type="button" data-tab="album"><span class="tabicon">册</span>卡册</button>
+    <button type="button" data-tab="guide"><span class="tabicon">方</span>方法</button>
+  </nav>
+</div>
+<div class="modal" id="modal" hidden>
+  <div class="modal__panel" id="modalPanel" role="dialog" aria-modal="true" aria-label="卡册详情">
+    <button class="modal__close" id="modalClose" type="button" aria-label="关闭">×</button>
+    <div id="modalBody"></div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+const CARDS = [{"id":"01","title":"学而时习","theme":"学与习","quote":"学而时习之，不亦说乎？","source":"《论语·学而第一》","speaker":"孔子","insight":"真正的学习不止于知道，而是把一句话、一种方法反复放进生活里。喜悦不是来自收藏知识，而是来自“我做到了”。","affirmation":"我愿把所学放进今天的一次练习里，让知识在身体里落地。","action":"今天选一个最近学到的小方法，重复练习三遍，并记下哪里变顺了。"},{"id":"02","title":"吾日三省","theme":"自省","quote":"吾日三省吾身：为人谋而不忠乎？与朋友交而不信乎？传不习乎？","source":"《论语·学而第一》","speaker":"曾子","insight":"省察不是自责，而是把注意力从“别人怎么这样”收回到“我今天是否尽了心”。三问分别照见做事、待人、学习。","affirmation":"我可以在一天结束时，温和地省察，而不是审判自己。","action":"睡前用一分钟，只写下一件今天尽了心的事，和一件明天可以更诚实的事。"},{"id":"03","title":"见贤思齐","theme":"照见","quote":"见贤思齐焉，见不贤而内自省也。","source":"《论语·里仁第四》","speaker":"孔子","insight":"别人既是风景，也是镜子。看见贤者，不必嫉妒，可以问“我能学哪一点”；看见不贤，不必嘲笑，可以问“我是否也有这一面”。","affirmation":"我愿借别人的光看见自己的路，也不拿别人的错掩盖自己的修。","action":"今天选一个让你佩服的人，写下想学的一个具体做法。"},{"id":"04","title":"岁寒松柏","theme":"松柏之志","quote":"岁寒，然后知松柏之后凋也。","source":"《论语·子罕第九》","speaker":"孔子","insight":"顺境里的从容，人人都可以有一点；真正的品性，要在寒冷里才看得清。松柏不是不怕冬天，而是在冬天里仍守住自己的颜色。","affirmation":"我不急着证明自己；我愿在寒冷里，长成自己的松柏。","action":"今天遇到一个小困难时，先不抱怨，做一件能让局面好一点的事。"},{"id":"05","title":"求诸己","theme":"自持","quote":"君子求诸己，小人求诸人。","source":"《论语·卫灵公第十五》","speaker":"孔子","insight":"遇到困境，第一念头若是“他为什么不……”，心就被交出去了。求诸己不是把责任全揽下来，而是先把自己能负责的部分拿回来。","affirmation":"我把目光从“他为什么不”收回到“我能做什么”。","action":"写下今天让你不舒服的一件事，只列出你能改变的下一步。"},{"id":"06","title":"和而不同","theme":"和而不同","quote":"君子和而不同，小人同而不和。","source":"《论语·子路第十三》","speaker":"孔子","insight":"“和”不是一味附和，而是在关系里保留彼此的不同；“同”若只是表面一致，底下往往藏着怨。真正的和，是能一起待着，也能各自做自己。","affirmation":"我可以在关系里保持温度，也保留自己的形状。","action":"今天在一件小事上表达一个不同意见，同时保留对对方的尊重。"},{"id":"07","title":"知仁勇","theme":"三达德","quote":"知者不惑，仁者不忧，勇者不惧。","source":"《论语·子罕第九》","speaker":"孔子","insight":"知、仁、勇不是三种标签，而是三种面对世界的能力：看清、心软、脚稳。困惑时求真，忧愁时问爱，恐惧时行动。","affirmation":"我愿看清、心软、脚稳，带着三样东西走进今天。","action":"今天遇到担心时，问自己：我需要的是看清、是慈悲，还是行动？"},{"id":"08","title":"任重道远","theme":"任重道远","quote":"士不可以不弘毅，任重而道远。","source":"《论语·泰伯第八》","speaker":"曾子","insight":"肩膀要宽，心要能撑得远。真正的承担，不是一时的热血，而是把“我该做的”放在更长的路上。","affirmation":"我不求今天抵达，只求今天不放下肩上的那一份。","action":"为你承诺的事，今天多走一步，哪怕很小。"},{"id":"09","title":"三人行","theme":"师友","quote":"三人行，必有我师焉。择其善者而从之，其不善者而改之。","source":"《论语·述而第七》","speaker":"孔子","insight":"老师不必站在讲台上，关系里每一个让你起反应的人，都可能是一位老师。善者学之，不善者照见自己。","affirmation":"我愿在每个人身上学到一点，也把学到的带回自己。","action":"今天观察一个让你不舒服的人，看看他有什么值得你学、又有什么值得你改。"},{"id":"10","title":"己所不欲","theme":"恕","quote":"己所不欲，勿施于人。","source":"《论语·卫灵公第十五》","speaker":"孔子","insight":"恕不是“我猜你会怎样”，而是先把自己放下去，真正站在对方的位置想一遍。它不会让你失去自己的边界，反而让边界更清楚。","affirmation":"在开口之前，我先问自己：如果我是他，我受得了这句话吗？","action":"今天在说出口前，把一句可能伤人的话换成一句你能承受的。"},{"id":"11","title":"德不孤","theme":"同路","quote":"德不孤，必有邻。","source":"《论语·里仁第四》","speaker":"孔子","insight":"守德有时会感到孤单，但光不会因为暂时没有人看见就消失。真正的同路者，不是靠讨好聚来的，而是被同一种方向吸引来的。","affirmation":"我不必迎合；我守住的那一点光，会找到同路的人。","action":"今天联系一个让你觉得踏实的人，或做一件让自己成为那样的人的事。"},{"id":"12","title":"坦荡荡","theme":"坦荡","quote":"君子坦荡荡，小人长戚戚。","source":"《论语·述而第七》","speaker":"孔子","insight":"坦荡不是没有心事，而是不再为遮掩而消耗。心里没有要藏的东西，人就容易把肩膀放下来。","affirmation":"我愿意把心放平；坦荡不是我没错，是我不再躲。","action":"今天遇到一件让你难受的事，写下事实和你脑中的解释，并把它们分开。"},{"id":"13","title":"知之","theme":"诚实","quote":"知之为知之，不知为不知，是知也。","source":"《论语·为政第二》","speaker":"孔子","insight":"真正的智慧，不是显得什么都知道，而是能清楚地说出“我还不知道”。承认不知，是为真知留出入口。","affirmation":"我可以承认“我还不知道”，这本身就是在长智慧。","action":"今天在一件事上说一次“我还不知道”，然后去问一句真问题。"},{"id":"14","title":"学与思","theme":"思学","quote":"学而不思则罔，思而不学则殆。","source":"《论语·为政第二》","speaker":"孔子","insight":"只学不思，知识像浮在水上；只思不学，想法容易绕成结。学和思要互相照亮。","affirmation":"我愿把读到的放进思考里，把想到的放进行动里。","action":"今天读一段东西后，用自己的话写三行。"},{"id":"15","title":"逝者如斯","theme":"时间","quote":"逝者如斯夫，不舍昼夜。","source":"《论语·子罕第九》","speaker":"孔子","insight":"时间像水，不会因为我们的悔恨或焦虑而停。看见它流过，不是催促自己，而是提醒自己：此刻就是可以开始的地方。","affirmation":"我不把今天浪费在追悔昨天；我听见水声，也知道它不会停。","action":"今天给自己五分钟，不看手机，只看一次呼吸和窗外的光。"},{"id":"16","title":"善其事","theme":"准备","quote":"工欲善其事，必先利其器。","source":"《论语·卫灵公第十五》","speaker":"孔子","insight":"准备不是拖延，而是对事情的尊重。先把工具、心力与时间准备好，行动就会少一点摩擦。","affirmation":"我愿先磨好今天要用的那把刀，再上场。","action":"今天开始一件重要的事之前，花三分钟准备好你要用的工具。"},{"id":"17","title":"过而不改","theme":"改过","quote":"过而不改，是谓过矣。","source":"《论语·卫灵公第十五》","speaker":"孔子","insight":"错误本身不等于失败；真正让错误留下的，是不肯改。承认、修正、再走一步，错误就变成了路。","affirmation":"错过不可怕；我愿意在同一个地方，第二次做出不同的选择。","action":"今天选一个小错误，修正它，而不是掩盖它。"},{"id":"18","title":"成人之美","theme":"成全","quote":"君子成人之美，不成人之恶。","source":"《论语·颜渊第十二》","speaker":"孔子","insight":"看见别人好，不必把它拉低；看见别人弱，不必把它放大。成人之美，是把力量用在让人长出来的地方。","affirmation":"我愿做那个把光递到别人手里的人。","action":"今天为一个人的好消息，真心地说一句“太好了”。"},{"id":"19","title":"欲速不达","theme":"耐心","quote":"欲速则不达，见小利则大事不成。","source":"《论语·子路第十三》","speaker":"孔子","insight":"急着求成时，人会被眼前的快和小利牵走。真正的大事，常常需要把步子放慢，把根扎深。","affirmation":"我不为眼前的小利，换掉我正在长成的东西。","action":"今天把一件想快点完成的事，拆出一个慢一步的做法。"},{"id":"20","title":"匹夫之志","theme":"守志","quote":"三军可夺帅也，匹夫不可夺志也。","source":"《论语·子罕第九》","speaker":"孔子","insight":"外在的位置可以被夺走，但一个人心里真正认准的方向，只有自己才能放下。守住志，不是固执，而是知道自己为何出发。","affirmation":"外在的位置可以被拿走，但我心里那一点不肯，是我的。","action":"今天在压力里，写下你无论如何不想放弃的那一件事。"}];
+const BY_ID = Object.fromEntries(CARDS.map(c => [c.id, c]));
+const STORE_KEY = 'xingtan.lunyu20.v1';
+const TZ = 8 * 60 * 60 * 1000;
+const QUESTIONS = [
+  '我此刻最需要看见什么？',
+  '这件事，我可以放下什么、承担什么？',
+  '我愿意以怎样的心，去面对它？',
+  '今天，我愿意从哪一小步开始？',
+  '我是在用心，还是在用力？'
+];
+const PHASES = {
+  intro: 0, intention: 1, shuffle: 2, choose: 3, reveal: 4, reading: 5, saved: 6
+};
+let store, today, day, activeTab = 'today';
+const PROGRESS = ['静', '立', '洗', '选', '翻', '读', '收'];
+const $ = (s, root = document) => root.querySelector(s);
+const $$ = (s, root = document) => Array.from(root.querySelectorAll(s));
+const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const pad = (n) => String(n).padStart(2, '0');
+function dayKey(now = new Date()) { return new Date(now.getTime() + TZ).toISOString().slice(0, 10); }
+function nextReset(now = new Date()) { const shifted = new Date(now.getTime() + TZ); return Date.UTC(shifted.getUTCFullYear(), shifted.getUTCMonth(), shifted.getUTCDate() + 1) - TZ; }
+function formatDay(key) { const [y, m, d] = key.split('-').map(Number); const wd = '日一二三四五六'[new Date(Date.UTC(y, m - 1, d)).getUTCDay()]; return `${m} 月 ${d} 日 · 周${wd}`; }
+function countdownText(ms) { const total = Math.max(0, Math.ceil(ms / 1000)); return `${pad(Math.floor(total / 3600))}:${pad(Math.floor((total % 3600) / 60))}:${pad(total % 60)}`; }
+function loadStore() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(STORE_KEY) || '{}');
+    if (raw && typeof raw === 'object' && raw.days) return raw;
+  } catch (e) {}
+  return { days: {} };
+}
+function newDay(key) {
+  return { dateKey: key, phase: 'intro', question: '', candidates: [], chosenId: null, readStep: 0, notes: { feel: '', link: '', act: '' }, saved: false, createdAt: Date.now(), savedAt: 0 };
+}
+function cardFront(card, extra = '') {
+  const len = (card.quote || '').length;
+  const size = len > 24 ? 'is-xl' : len > 16 ? 'is-l' : len > 12 ? 'is-m' : '';
+  return `<div class="wen-card ${size} ${extra}">
+    <div class="wen-card__head"><span class="wen-card__num">${esc(card.id)} / 20</span><span class="wen-card__theme">${esc(card.theme)}</span></div>
+    <div class="wen-card__seal">問</div>
+    <blockquote class="wen-card__quote">${esc(card.quote)}</blockquote>
+    <div class="wen-card__source">${esc(card.speaker)} · ${esc(card.source)}</div>
+    <div class="wen-card__rule"></div>
+  </div>`;
+}
+function cardBack(size = 'large') {
+  return `<div class="wen-back wen-back--${size}">
+    <span class="wen-back__brand">孔子杏坛</span>
+    <span class="wen-back__big">問</span>
+    <span class="wen-back__sub">论 语 二 十 问</span>
+    <span class="wen-back__hint">一 日 一 问 · 一 念 一 答</span>
+  </div>`;
+}
+function progressHTML(phase) {
+  const active = PHASES[phase] ?? 0;
+  return `<div class="progress" aria-label="仪式进度">${PROGRESS.map((label, i) => `<div class="progress__step ${i < active ? 'is-done' : ''} ${i === active ? 'is-active' : ''}" aria-label="${label}" title="${label}"><span class="progress__dot">${label}</span></div>`).join('')}</div>`;
+}
+function questionBox() {
+  const q = (day.question || '').trim();
+  return q ? `<div class="reading-question"><b>我带来的问题</b><span>${esc(q)}</span></div>` : '';
+}
+function renderToday() {
+  stopBreath();
+  ensureDay();
+  if (!day) return;
+  const p = $('#todayPanel');
+  if (day.phase === 'intro') p.innerHTML = progressHTML('intro') + introHTML();
+  else if (day.phase === 'intention') p.innerHTML = progressHTML('intention') + intentionHTML();
+  else if (day.phase === 'shuffle') p.innerHTML = progressHTML('shuffle') + shuffleHTML();
+  else if (day.phase === 'choose') p.innerHTML = progressHTML('choose') + chooseHTML();
+  else if (day.phase === 'reveal') p.innerHTML = progressHTML('reveal') + revealHTML();
+  else if (day.phase === 'reading') p.innerHTML = progressHTML('reading') + readingHTML();
+  else if (day.phase === 'saved') p.innerHTML = progressHTML('saved') + savedHTML();
+  else { day.phase = 'intro'; p.innerHTML = progressHTML('intro') + introHTML(); }
+  if (day.phase === 'reveal') animateFlip();
+  if (day.phase === 'intro') setupBreath();
+  setTopDate();
+}
+function introHTML() {
+  return `<div class="ritual-center">
+    <div class="eyebrow">01 · 静心呼吸</div>
+    <h1 class="ritual-title">先，静三口气。</h1>
+    <p class="ritual-copy">坐稳，把肩膀放下。你不需要马上找到答案，只需要先回到自己。</p>
+    <div class="breath-stage">
+      <div class="breath-orb" id="breathOrb"><span class="breath-text" id="breathText">开始</span><span class="breath-round" id="breathRound"></span></div>
+      <div class="breath-guide" id="breathGuide">4 秒吸气 · 2 秒停留 · 6 秒呼气</div>
+    </div>
+    <div class="ritual-actions">
+      <button class="primary" type="button" data-action="breathStart" id="breathStartBtn">开始 3 轮呼吸</button>
+      <button class="primary" type="button" data-action="toIntention" id="breathContinueBtn" hidden>呼吸完成，继续</button>
+      <div class="minor-links"><button class="link-btn" type="button" data-action="toIntention" id="breathSkipBtn">先跳过，直接开始</button></div>
+    </div>
+  </div>`;
+}
+function intentionHTML() {
+  const q = day.question || '';
+  return `<div>
+    <div class="eyebrow">02 · 立正向意图</div>
+    <h1 class="ritual-title">你此刻，想问什么？</h1>
+    <p class="ritual-copy">可以默念，也可以写下来。把注意力放在一个真实的问题上，而不是一个标准答案。</p>
+    <div class="intent-box">
+      <label for="intentInput">我的问题</label>
+      <textarea id="intentInput" data-field="question" placeholder="此刻，我最想被回应的那件事是……" maxlength="300">${esc(q)}</textarea>
+    </div>
+    <div class="chips" aria-label="推荐问句">${QUESTIONS.map((text) => `<button class="chip" type="button" data-question="${esc(text)}">${esc(text)}</button>`).join('')}</div>
+    <p class="help">写不出来也没关系；留空，牌也会回应你此刻的状态。</p>
+    <div class="ritual-actions">
+      <button class="primary" type="button" data-action="intentNext">带着这个问题，洗牌</button>
+      <button class="link-btn" type="button" data-action="intentBack">← 回到呼吸</button>
+    </div>
+  </div>`;
+}
+function shuffleHTML() {
+  return `<div class="ritual-center">
+    <div class="eyebrow">03 · 洗牌，交出掌控</div>
+    <h1 class="ritual-title">把手松开。</h1>
+    <p class="ritual-copy">让牌来回应，而不是由你控制。等它停下来，再从三张里凭第一感觉选一张。</p>
+    <div class="shuffle-stage">
+      <div class="choose-row pick-row" id="shuffleRow">
+        <div class="pick">${cardBack('small')}</div>
+        <div class="pick">${cardBack('small')}</div>
+        <div class="pick">${cardBack('small')}</div>
+      </div>
+    </div>
+    <div class="ritual-actions">
+      <button class="primary" type="button" data-action="shuffle" id="shuffleBtn">洗牌</button>
+      <button class="link-btn" type="button" data-action="intentBack">← 回到问题</button>
+    </div>
+  </div>`;
+}
+function chooseHTML() {
+  const cards = day.candidates.map((id) => BY_ID[id]).filter(Boolean);
+  return `<div class="ritual-center">
+    <div class="eyebrow">04 · 凭直觉选一张</div>
+    <h1 class="ritual-title">第一眼，是哪一张？</h1>
+    <p class="ritual-copy">不要比较，不要问哪张“更好”。你的第一感觉，已经回答了。</p>
+    <div class="choose-row">
+      ${cards.map((c) => `<button class="pick" type="button" data-pick="${esc(c.id)}" aria-label="选择这张牌">${cardBack('small')}</button>`).join('')}
+    </div>
+    <p class="help">三张牌都是此刻的镜子；你选中的，就是你需要的。</p>
+  </div>`;
+}
+function revealHTML() {
+  const card = BY_ID[day.chosenId];
+  if (!card) return '';
+  return `<div class="ritual-center">
+    <div class="eyebrow">05 · 3D 翻牌</div>
+    <h1 class="ritual-title">让它翻过来。</h1>
+    <div class="flip-wrap">
+      <div class="flip" id="flip" aria-label="翻开牌面">
+        <div class="flip__inner">
+          <div class="flip__face flip__face--back">${cardBack('large')}</div>
+          <div class="flip__face flip__face--front">${cardFront(card)}</div>
+        </div>
+      </div>
+      <p class="card-label">第 ${esc(card.id)} 问 · ${esc(card.theme)}</p>
+    </div>
+    <div class="ritual-actions ritual-actions--reveal">
+      <button class="primary" type="button" data-action="startReading" id="revealActions" hidden>翻开了，进入读 · 感 · 联 · 行</button>
+    </div>
+  </div>`;
+}
+function readingHTML() {
+  const card = BY_ID[day.chosenId];
+  if (!card) return '';
+  const step = Math.max(0, Math.min(3, day.readStep || 0));
+  const stepNames = ['读', '感', '联', '行'];
+  const steps = stepNames.map((s, i) => `<span class="read-step ${i === step ? 'is-current' : ''} ${i < step ? 'is-done' : ''}">${s}</span>`).join('');
+  let body = '';
+  if (step === 0) {
+    body = `<div class="read-body">
+      <span class="read-label">读 · 先读原文</span>
+      <h2 class="read-title">先不解释，慢慢读三遍。</h2>
+      <p class="read-copy">让这几个字在身体里走一遍。读完以后，再把第一感觉带进下一步。</p>
+      <p class="read-prompt">读三遍之后，留意：哪几个字让你停了一下？</p>
+    </div>
+    <div class="read-actions"><button class="primary" type="button" data-action="readNext">我读完了</button></div>`;
+  } else if (step === 1) {
+    body = `<div class="read-body">
+      <span class="read-label">感 · 第一感觉</span>
+      <h2 class="read-title">这句话，让你感觉到了什么？</h2>
+      <p class="read-copy">也许是胸口松了一下，也许是心里酸了一下。先不评价，只把它记下来。</p>
+      <p class="read-prompt">写一句就够，不必写得漂亮。</p>
+      <textarea data-note="feel" maxlength="500" placeholder="我此刻的感觉是……">${esc(day.notes.feel || '')}</textarea>
+    </div>
+    <div class="read-actions"><button class="primary" type="button" data-action="readNext">继续</button><button class="link-btn" type="button" data-action="readPrev">上一步</button></div>`;
+  } else if (step === 2) {
+    body = `<div class="read-body">
+      <span class="read-label">联 · 与你有关</span>
+      <h2 class="read-title">它正在回应你带来的哪个问题？</h2>
+      <div class="insight-box"><span>哲思解读</span><p>${esc(card.insight)}</p></div>
+      <p class="read-prompt">把它和你今天的生活、你写下的问题连在一起。</p>
+      <textarea data-note="link" maxlength="800" placeholder="这句话让我想到……">${esc(day.notes.link || '')}</textarea>
+    </div>
+    <div class="read-actions"><button class="primary" type="button" data-action="readNext">继续</button><button class="link-btn" type="button" data-action="readPrev">上一步</button></div>`;
+  } else {
+    body = `<div class="read-body">
+      <span class="read-label">行 · 带着它走</span>
+      <h2 class="read-title">今天，可以带走哪一句话？</h2>
+      <div class="affirmation-box"><span>信念赋能</span><p>${esc(card.affirmation)}</p></div>
+      <p class="action-line">${esc(card.action)}</p>
+      <p class="read-prompt">今天很小的一步，是什么？</p>
+      <textarea data-note="act" maxlength="800" placeholder="今天，我可以……">${esc(day.notes.act || '')}</textarea>
+    </div>
+    <div class="read-actions"><button class="primary" type="button" data-action="saveCard">收进卡册</button><button class="link-btn" type="button" data-action="readPrev">上一步</button></div>`;
+  }
+  return `<div>
+    <div class="eyebrow">06 · 读 · 感 · 联 · 行</div>
+    <div class="reading-head">
+      <div class="reading-quote">${esc(card.quote)}</div>
+      <div class="reading-source">${esc(card.speaker)} · ${esc(card.source)}</div>
+    </div>
+    ${questionBox()}
+    <div class="read-steps">${steps}</div>
+    ${body}
+  </div>`;
+}
+function savedHTML() {
+  const card = BY_ID[day.chosenId];
+  if (!card) return '';
+  const notes = [['感', day.notes.feel], ['联', day.notes.link], ['行', day.notes.act]].filter(([, v]) => (v || '').trim());
+  return `<div class="saved-wrap">
+    <div class="eyebrow">已收进卡册</div>
+    <h1 class="ritual-title">今天，就让这一句陪你。</h1>
+    <div class="saved-card">${cardFront(card)}</div>
+    ${day.question ? `<div class="saved-question"><b>我带来的问题</b>${esc(day.question)}</div>` : ''}
+    ${notes.length ? `<div class="saved-notes">${notes.map(([k, v]) => `<div class="saved-note"><b>${k}</b><span>${esc(v)}</span></div>`).join('')}</div>` : ''}
+    <div class="saved-actions">
+      <button class="primary" type="button" data-action="toAlbum">打开卡册</button>
+      <button class="primary primary--quiet" type="button" data-action="toGuide">看方法</button>
+    </div>
+    <div class="countdown">下一签 <b data-countdown>--</b> 后可再抽</div>
+    <p class="help">今天已经收好这一问；明天 00:00 后再抽。</p>
+  </div>`;
+}
+function renderAlbum() {
+  const days = Object.values(store.days).filter((d) => d.saved && BY_ID[d.chosenId]).sort((a, b) => (a.dateKey < b.dateKey ? 1 : a.dateKey > b.dateKey ? -1 : 0));
+  const p = $('#albumPanel');
+  if (!days.length) {
+    p.innerHTML = `<div class="album-head"><div class="eyebrow">ARCHIVE · 卡册</div><h1>收进来的句子</h1><p>每一次凭直觉选中的牌，都会留在这里。</p></div><div class="empty"><strong>还没有牌</strong><p>今天先去抽一张；它会被收进这里。</p></div>`;
+    return;
+  }
+  p.innerHTML = `<div class="album-head"><div class="eyebrow">ARCHIVE · 卡册</div><h1>收进来的句子</h1><p>共 ${days.length} 签。点开，可以再看一遍当时的四步。</p></div><div class="album-list">${days.map((d) => {
+    const c = BY_ID[d.chosenId];
+    return `<button class="album-item" type="button" data-open-day="${esc(d.dateKey)}">
+      <span class="album-item__top"><span>${esc(formatDay(d.dateKey))}</span><em>${esc(c.theme)}</em></span>
+      <span class="album-item__quote">${esc(c.quote)}</span>
+      <span class="album-item__source">${esc(c.speaker)} · ${esc(c.source)}</span>
+      ${d.question ? `<span class="album-item__question">问：${esc(d.question)}</span>` : ''}
+    </button>`;
+  }).join('')}</div>`;
+}
+function renderGuide() {
+  const list = CARDS.map((c) => `<div class="guide-item"><span class="guide-item__num">${esc(c.id)}</span><span class="guide-item__quote">${esc(c.quote)}</span><span class="guide-item__title">${esc(c.title)}</span></div>`).join('');
+  $('#guidePanel').innerHTML = `<div class="guide-head"><div class="eyebrow">ABOUT · 二十问</div><h1>一张牌，四步走。</h1><p>这不是求一个标准答案，而是用一句《论语》照见此刻，再把看见的东西带回生活。</p></div>
+    <div class="guide-block"><span class="guide-block__title">整套仪式</span><p>静心呼吸 → 立正向意图 → 洗牌交出掌控 → 从三张背面牌里凭直觉选一张 → 3D 翻牌 → 读·感·联·行 → 收进卡册。</p><p>每天 00:00（北京时间）重置，一天只能抽一张。卡册保存在当前浏览器。</p></div>
+    <div class="guide-block"><span class="guide-block__title">读 · 感 · 联 · 行</span><ul><li><b>读</b>：先读原文，不急着解释。</li><li><b>感</b>：记下身体和情绪的第一反应。</li><li><b>联</b>：把哲思解读与今天的真实问题连起来。</li><li><b>行</b>：带走一句信念赋能，也带走一个很小的行动。</li></ul></div>
+    <div class="guide-block"><span class="guide-block__title">二十张牌</span><div class="guide-list">${list}</div><p class="help">引文用通行简体；《子罕》篇“岁寒”句古本作“彫”，通“凋”。</p></div>
+    <div class="guide-block"><span class="guide-block__title">两套牌</span><p>这一版是 20 张论语牌卡。Q版人物牌 52 张在另一版，入口在下方。</p><a class="guide-link" href="../">去看 Q版52牌 →</a></div>
+    <div class="guide-block"><span class="guide-block__title">本地记录</span><p>“每日一次”和“卡册”都保存在当前浏览器。刷新不会多抽；清理浏览器数据会重置。要在微信里跨设备锁定，仍推荐小程序云开发版。</p></div>`;
+  setTopDate();
+}
+function ensureDay() {
+  if (!store.days[today]) store.days[today] = newDay(today);
+  day = store.days[today];
+}
+function saveDay() {
+  ensureDay();
+  store.days[today] = day;
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(store)); } catch (e) {}
+}
+function setTopDate() { $('#topDate').textContent = formatDay(today); }
+function switchTab(tab) {
+  activeTab = tab;
+  $$('.tabbar button').forEach((b) => b.classList.toggle('is-active', b.dataset.tab === tab));
+  $('#todayPanel').hidden = tab !== 'today';
+  $('#albumPanel').hidden = tab !== 'album';
+  $('#guidePanel').hidden = tab !== 'guide';
+  if (tab === 'today') renderToday();
+  if (tab === 'album') renderAlbum();
+  if (tab === 'guide') renderGuide();
+  closeModal();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+function toast(msg) { const el = $('#toast'); el.textContent = msg; el.classList.add('is-visible'); clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove('is-visible'), 2200); }
+let toastTimer;
+let shuffling = false;
+function randomIds() {
+  const ids = CARDS.map((c) => c.id);
+  for (let i = ids.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [ids[i], ids[j]] = [ids[j], ids[i]]; }
+  return ids.slice(0, 3);
+}
+function goIntention() { stopBreath(); day.phase = 'intention'; saveDay(); renderToday(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+function startBreath() {
+  if (day.phase !== 'intro' || breath.running || breath.finished) return;
+  breath.running = true; breath.round = 1; breath.idx = 0;
+  const start = $('#breathStartBtn'); const cont = $('#breathContinueBtn'); const skip = $('#breathSkipBtn');
+  if (start) start.hidden = true; if (cont) cont.hidden = true;
+  const orb = $('#breathOrb'); if (orb) orb.classList.add('is-breathing');
+  const seq = [['吸气', 4000, 'inhale'], ['停留', 2000, 'hold'], ['呼气', 6000, 'exhale']];
+  const tick = () => {
+    if (!breath.running) return;
+    const [text, duration] = seq[breath.idx];
+    const bt = $('#breathText'); const br = $('#breathRound');
+    if (bt) bt.textContent = text; if (br) br.textContent = `第 ${breath.round} / 3 轮`;
+    breath.timer = setTimeout(() => {
+      if (!breath.running) return;
+      breath.idx += 1;
+      if (breath.idx >= seq.length) {
+        breath.idx = 0; breath.round += 1;
+        if (breath.round > 3) { finishBreath(); return; }
+      }
+      tick();
+    }, duration);
+  };
+  tick();
+}
+function finishBreath() {
+  breath.running = false; breath.finished = true;
+  const orb = $('#breathOrb'); if (orb) orb.classList.remove('is-breathing');
+  const bt = $('#breathText'); if (bt) bt.textContent = '已静';
+  const br = $('#breathRound'); if (br) br.textContent = '3 / 3 轮';
+  const guide = $('#breathGuide'); if (guide) guide.textContent = '把注意力留在这里';
+  const start = $('#breathStartBtn'); const cont = $('#breathContinueBtn'); const skip = $('#breathSkipBtn');
+  if (start) start.hidden = true; if (cont) cont.hidden = false; if (skip) skip.hidden = true;
+}
+function stopBreath() { if (breath.timer) clearTimeout(breath.timer); breath.running = false; }
+let breath = { running: false, round: 0, idx: 0, timer: null, finished: false };
+function setupBreath() { breath = { running: false, round: 0, idx: 0, timer: null, finished: false }; }
+function animateFlip() {
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    const flip = $('#flip'); if (flip) flip.classList.add('is-flipped');
+    setTimeout(() => { const a = $('#revealActions'); if (a) a.hidden = false; }, 900);
+  }));
+}
+function chooseCard(id) {
+  if (day.phase !== 'choose' || !day.candidates.includes(id)) return;
+  day.chosenId = id; day.phase = 'reveal'; day.readStep = 0; saveDay(); renderToday(); window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+function startReading() { if (!day.chosenId) return; day.phase = 'reading'; day.readStep = 0; saveDay(); renderToday(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+function readingStep(dir) {
+  if (day.phase !== 'reading') return;
+  day.readStep = Math.max(0, Math.min(3, (day.readStep || 0) + dir));
+  saveDay(); renderToday(); window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+function startShuffle() {
+  if (day.phase !== 'shuffle' || shuffling) return;
+  shuffling = true; const row = $('#shuffleRow'); const btn = $('#shuffleBtn');
+  if (row) row.classList.add('is-shuffling'); if (btn) btn.disabled = true;
+  setTimeout(() => {
+    shuffling = false;
+    day.candidates = randomIds(); day.phase = 'choose'; saveDay(); renderToday(); window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, 1100);
+}
+function saveCard() {
+  if (day.phase !== 'reading') return;
+  day.saved = true; day.savedAt = Date.now(); day.phase = 'saved'; saveDay(); renderToday(); window.scrollTo({ top: 0, behavior: 'smooth' }); toast('已收进卡册');
+}
+function openModal(key) {
+  const d = store.days[key]; const c = d && BY_ID[d.chosenId]; if (!d || !c) return;
+  modalDay = key;
+  $('#modalBody').innerHTML = `<div class="modal__date">${esc(formatDay(d.dateKey))}</div><div class="modal__quote">${esc(c.quote)}</div><div class="modal__source">${esc(c.speaker)} · ${esc(c.source)}</div>${d.question ? `<div class="modal__question">我带来的问题：${esc(d.question)}</div>` : ''}<div class="modal__block"><span class="modal__label">哲思解读</span><p class="modal__text">${esc(c.insight)}</p></div><div class="modal__block"><span class="modal__label">信念赋能</span><p class="modal__affirmation">${esc(c.affirmation)}</p></div><div class="modal__block"><span class="modal__label">行动提示</span><p class="modal__text">${esc(c.action)}</p></div>${[['感', d.notes.feel], ['联', d.notes.link], ['行', d.notes.act]].filter(([, v]) => (v || '').trim()).map(([k, v]) => `<div class="modal__block"><span class="modal__label">我写的 · ${k}</span><p class="modal__text">${esc(v)}</p></div>`).join('')}`;
+  $('#modal').hidden = false; document.body.style.overflow = 'hidden'; $('#modalClose').focus();
+}
+let modalDay = null;
+function closeModal() { $('#modal').hidden = true; document.body.style.overflow = ''; modalDay = null; }
+function openDay(key) { openModal(key); }
+function updateCountdowns() {
+  const now = Date.now(); const left = nextReset() - now;
+  $$('[data-countdown]').forEach((el) => { el.textContent = countdownText(left); });
+  if (left <= 0) { checkDay(); }
+}
+function checkDay() {
+  const nowKey = dayKey();
+  if (nowKey === today) return;
+  today = nowKey; ensureDay(); setTopDate();
+  if (activeTab === 'today') renderToday(); else if (activeTab === 'album') renderAlbum(); else renderGuide();
+}
+document.addEventListener('click', (e) => {
+  const tab = e.target.closest('.tabbar button');
+  if (tab) { switchTab(tab.dataset.tab); return; }
+  const pick = e.target.closest('[data-pick]');
+  if (pick) { chooseCard(pick.dataset.pick); return; }
+  const q = e.target.closest('[data-question]');
+  if (q) { const input = $('#intentInput'); if (input) { input.value = q.dataset.question; day.question = input.value; saveDay(); } return; }
+  const open = e.target.closest('[data-open-day]');
+  if (open) { openDay(open.dataset.openDay); return; }
+  const actionEl = e.target.closest('[data-action]');
+  if (!actionEl) return;
+  const action = actionEl.dataset.action;
+  if (action === 'toIntention') goIntention();
+  else if (action === 'breathStart') startBreath();
+  else if (action === 'intentNext') {
+    const input = $('#intentInput'); if (input) day.question = input.value.trim();
+    day.phase = 'shuffle'; saveDay(); renderToday(); window.scrollTo({ top: 0, behavior: 'smooth' });
+  } else if (action === 'intentBack') { day.phase = 'intention'; saveDay(); renderToday(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+  else if (action === 'shuffle') startShuffle();
+  else if (action === 'startReading') startReading();
+  else if (action === 'readNext') readingStep(1);
+  else if (action === 'readPrev') readingStep(-1);
+  else if (action === 'saveCard') saveCard();
+  else if (action === 'toAlbum') switchTab('album');
+  else if (action === 'toGuide') switchTab('guide');
+});
+document.addEventListener('input', (e) => {
+  const note = e.target.closest('[data-note]');
+  if (note) { day.notes[note.dataset.note] = note.value; saveDay(); return; }
+  const q = e.target.closest('[data-field="question"]');
+  if (q) { day.question = q.value; saveDay(); }
+});
+$('#modal').addEventListener('click', (e) => { if (e.target === $('#modal') || e.target.closest('#modalClose')) closeModal(); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('#modal').hidden) closeModal(); });
+store = loadStore();
+today = dayKey();
+setTopDate();
+ensureDay();
+renderToday();
+renderAlbum();
+renderGuide();
+setInterval(updateCountdowns, 1000);
+</script>
+</body>
+</html>

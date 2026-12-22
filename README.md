@@ -6,6 +6,8 @@
 
 ## 页面
 
+- [lunyu20/](lunyu20/)：20 张论语牌卡，静心呼吸 → 立正向意图 → 洗牌 → 三选一 → 3D 翻牌 → 读·感·联·行 → 收进卡册。
+
 - [index.html](index.html)：手机端 Q版52牌，牌阵 + 每日一签 + 签册 + 方法。
 - [offline-q52.html](offline-q52.html)：单文件离线版（图片已内嵌，文件较大）。
 - [xingtan.html](xingtan.html)：旧的 54 张论语牌 + 49 张彩虹卡版。
