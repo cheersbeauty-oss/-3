@@ -24,3 +24,14 @@ https://cheersbeauty-oss.github.io/-3/lunyu20/
 
 - 引文采用通行简体；《论语·子罕》“岁寒，然后知松柏之后凋也”古本多作“彫”，此处按常见引法作“凋”。
 - “吾日三省吾身”“士不可以不弘毅”为曾子语，其余 18 张为孔子语。
+
+## 截图
+
+- [01-breath.png](preview/01-breath.png)
+- [02-intention.png](preview/02-intention.png)
+- [03-choose.png](preview/03-choose.png)
+- [04-reveal.png](preview/04-reveal.png)
+- [05-reading.png](preview/05-reading.png)
+- [06-saved.png](preview/06-saved.png)
+- [流程图](preview/flow.jpg)
+- [二维码](preview/lunyu20-qr.png)
